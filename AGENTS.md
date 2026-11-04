@@ -89,16 +89,20 @@ dataset/
 ## Web estática
 
 - `app.py` es **LEGADO**; el entregable es `web/` (HTML/CSS/JS vanilla + JSON), pensada para servirse de un servidor Linux simple (rutas 100% relativas). La web **no ejecuta modelos**: solo lee predicciones precalculadas con `scripts/export_predictions.py` (fuente: `utils/inference.py`, generado a partir de `web/data/config.json`).
-- Estructura real de `web/` (verificada en disco, 2026-11-03):
+- Estructura real de `web/` (verificada en disco, 2026-11-04):
   ```
   web/
-    index.html           (flujo de 4 pasos, aria-live, labels)
+    index.html           (flujo de 4 pasos, aria-live, labels; cabecera con enlace a guia.html)
     css/styles.css       (mínimo a PROPÓSITO; el diseño fino va aparte)
     js/app.js            (lógica: config + carga perezosa + reglas de negocio)
+    guia.html            (guía «¿Cómo funciona?»: objetivo, glosario con <details>, recorrido de 6 pasos)
+    js/guia.js           (solo navegación del recorrido: Anterior/Siguiente, teclado ←/→, aria-live; sin reglas de negocio)
     data/config.json     (catálogo de datasets/modelos/experimentos/accuracies)
     data/predictions/    (45 JSON con top1/conf/top5 por imagen, 690 predicciones)
     img/                 (90 PNG Testing: 9 conjuntos × 10 sujetos × 1 imagen)
+    imagenes/            (4 PNG descargados 2026-11-04, nombres en minúsculas-sin-tildes: orl-sujeto-1.png, srcnn-figura-13.png, clahe.png, lite-esrgan-figura-15.png; PENDIENTE: revisar la licencia de ORL antes de publicar/distribuir)
   ```
+- Guía «¿Cómo funciona?» (`web/guia.html`, añadida 2026-11-04): los textos son del usuario, **tal cual** (fuente editable: `docs/guia_pasos.md` para los pasos 1, 3, 4, 5 y 6); el paso 2 usa el párrafo de Super-Resolution que el usuario mapeó. Reglas de la guía: no reescribir/resumir/corregir textos del usuario; los marcadores `[VERIFICAR: …]` se muestran visibles y solo se eliminan si el usuario los quita del archivo .md; NO resolverlos. Objetivo sin punto final (errata del texto fuente, no corregir). Ecuaciones en **MathML nativo** (7): MSE, PSNR, SSIM, LPIPS (categoría «Métricas de calidad de imagen»), Rank-1, EER, TAR. Glosario: 14 entradas con `<details>` en 5 categorías, sin índice (<15). El enlace «¿Cómo funciona?» en la cabecera de `index.html` lleva a `guia.html`; «Volver a la demo» enlaza de vuelta (cabecera y pie de la guía). La aclaración de método (frase exacta del usuario) es fija. Cambios futuros de textos de la guía: solo si el usuario los reenvía.
 - Reglas de negocio vigentes (implementadas en `js/app.js`; no romperlas al diseñar):
   1. Flujo de 4 pasos: conjunto → sujeto (s1–s10) → modelo y experimento → resultado; la imagen de Testing se toma automáticamente del JSON.
   2. La precisión mostrada es SIEMPRE la de `ACCURACY_REFERENCIA` (queda fijada en config.json y viaja dentro de cada JSON de predicciones), etiquetada "precisión reportada"; nunca se recalcula con las 10 imágenes.

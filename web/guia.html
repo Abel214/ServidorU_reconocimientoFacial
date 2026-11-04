@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>¿Cómo funciona? — Reconocimiento Facial — Abel Mora</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+<header class="masthead">
+  <div class="masthead__texto">
+    <h1>¿Cómo funciona?</h1>
+  </div>
+  <a class="enlace-guia" href="index.html">
+    <span class="enlace-guia__texto">Volver a la demo</span>
+  </a>
+</header>
+
+<main class="guia" id="contenido">
+
+  <div class="guia-aclaracion" role="note">
+    Esta página muestra resultados precalculados; no aplica la mejora de imagen ni ejecuta los modelos en el navegador.
+  </div>
+
+  <section class="guia-seccion" aria-labelledby="titulo-objetivo">
+    <h2 id="titulo-objetivo">Objetivo</h2>
+    <p class="guia-prosa">El reconocimiento facial es una modalidad biométrica automatizada que permite identificar o verificar la identidad de una persona mediante el análisis de patrones discriminativos extraídos de sus formas y texturas faciales en imágenes digitales o secuencias de video. A diferencia de otros sistemas de autenticación que requieren interacción directa del sujeto, esta tecnología procesa representaciones visuales para comparar características geométricas frente a registros almacenados previamente en una base de datos. Su adopción abarca la seguridad pública, el control de acceso en dispositivos móviles, la autenticación financiera y la gestión en los ámbitos de la salud y la educación</p>
+  </section>
+
+  <section class="guia-seccion" aria-labelledby="titulo-glosario">
+    <h2 id="titulo-glosario">Glosario</h2>
+
+    <div class="glosario-categoria">
+      <h3>Datos</h3>
+      <details class="term">
+        <summary>ORL Face Database</summary>
+        <div class="guia-entry">
+          <p>El conjunto de datos ORL Face Database es un conjunto de imágenes estándar ampliamente utilizado para la evaluación de algoritmos de reconocimiento facial, especialmente aquellos que enfrentan variaciones de pose y expresion. Esta compuesto por un total de 400 imagenes 29 pertenecientes a 40 sujetos distintos, donde cada sujeto cuenta con 10 imagenes capturadas en diferentes momentos. Cada fotografia posee un tamaño estandar de 92 x 112 pixeles. Las imagenes estan almacenadas en escala de grises, especificamente con 256 niveles de gris por pixel</p>
+          <img src="imagenes/orl-sujeto-1.png" alt="Fotografías en escala de grises de rostros del conjunto ORL Face Database" width="795" height="182">
+        </div>
+      </details>
+    </div>
+
+    <div class="glosario-categoria">
+      <h3>Técnicas de mejora de imagen</h3>
+      <p class="glosario-contexto">Cabe precisar que no todas las técnicas de mejora de imagen pertenecen a la categoría de super-resolución. Métodos como CLAHE actúan sobre el contraste y la iluminación sin incrementar la resolución espacial de la imagen, mientras que arquitecturas como SRCNN o Lite-ESRGAN sí realizan una reconstrucción de resolución. A continuación se describen las técnicas empleadas en este TIC:</p>
+      <details class="term">
+        <summary>SRCNN</summary>
+        <div class="guia-entry">
+          <p>Super-Resolution Convolutional Neural Network: es una de las primeras arquitecturas de aprendizaje profundo desarrolladas para tareas de super resolución de imágenes. Su objetivo es reconstruir una imagen de alta resolución a partir de una imagen de baja resolución mediante un proceso de aprendizaje de extremo a extremo, permitiendo recuperar detalles visuales perdidos durante la degradación de la imagen. La arquitectura de SRCNN está compuesta por tres capas convolucionales encargadas de realizar la extracción de características, el mapeo no lineal y la reconstrucción de la imagen mejorada. Cada una de estas capas utiliza funciones de activación ReLU, lo que permite aprender representaciones más complejas y mejorar la calidad de la reconstrucción. Además, la arquitectura utiliza la función de pérdida error cuadrático medio (MSE) y su calidad se evalúa con la proporción máxima de señal a ruido (PSNR), el Índice de Similitud Estructural (SSIM) y la similitud perceptual LPIPS (<i>Learned Perceptual Image Patch Similarity</i>); la cual mide el espacio de características de capas intermedias de una red neuronal convolucional.</p>
+          <img src="imagenes/srcnn-figura-13.png" alt="Comparación de tres versiones de un rostro: baja resolución, versión super-resuelta y original en alta resolución" width="375" height="176">
+        </div>
+      </details>
+      <details class="term">
+        <summary>CLAHE</summary>
+        <div class="guia-entry">
+          <p>es una técnica de mejora de imágenes utilizada para incrementar el contraste local y corregir problemas de iluminación no uniforme. A diferencia de la ecualización de histograma tradicional, CLAHE divide la imagen en pequeñas regiones y realiza la ecualización de manera independiente en cada una de ellas, permitiendo resaltar detalles locales sin afectar significativamente el aspecto general de la imagen</p>
+          <img src="imagenes/clahe.png" alt="Comparación entre una imagen original y su salida tras aplicar CLAHE" width="625" height="249">
+        </div>
+      </details>
+      <details class="term">
+        <summary>Lite-ESRGAN</summary>
+        <div class="guia-entry">
+          <p>es una variante ligera de Real-ESRGAN desarrollada para tareas de super resolución de imágenes en entornos con recursos computacionales limitados. Basado en la arquitectura de Real-ESRGAN, este modelo busca reconstruir imágenes de alta calidad a partir de imágenes degradadas, recuperando detalles finos, texturas y bordes que se pierden debido a procesos como desenfoque, ruido, compresión o reducción de resolución. A diferencia de Real-ESRGAN, Lite-ESRGAN reduce la complejidad computacional mediante la disminución del número de bloques residuales densos (RRDB) y canales internos de la red, lo que disminuye el consumo de memoria y acelera el proceso de inferencia.</p>
+          <img src="imagenes/lite-esrgan-figura-15.png" alt="Comparación de resultados de cuatro métodos de super-resolución sobre tres escenas de ejemplo" width="716" height="340">
+        </div>
+      </details>
+    </div>
+
+    <div class="glosario-categoria">
+      <h3>Métricas de calidad de imagen</h3>
+      <p class="glosario-contexto">A continuación se describe la fórmula de cada métrica:</p>
+      <details class="term">
+        <summary>MSE</summary>
+        <div class="guia-entry">
+          <div class="guia-ecuacion">
+            <math display="block">
+              <msub><mi mathvariant="script">L</mi><mtext>MSE</mtext></msub>
+              <mo>(</mo><mi>θ</mi><mo>)</mo><mo>=</mo>
+              <mfrac><mn>1</mn><mi>N</mi></mfrac>
+              <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+              <msup><mrow><mo fence="true">‖</mo>
+                <mrow><mi>F</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>;</mo><mi>θ</mi><mo>)</mo><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub></mrow>
+              <mo fence="true">‖</mo></mrow><mn>2</mn></msup>
+            </math>
+          </div>
+          <p>donde F(xᵢ;θ) denota la salida de la red parametrizada por θ, yᵢ es la imagen de referencia en alta resolución y N es el número de muestras de entrenamiento.</p>
+        </div>
+      </details>
+      <details class="term">
+        <summary>PSNR</summary>
+        <div class="guia-entry">
+          <p>A partir del MSE entre la imagen de referencia y la reconstruida, el PSNR expresa la calidad en decibelios, y un valor mayor indica menor distorsión:</p>
+          <div class="guia-ecuacion">
+            <math display="block">
+              <mi mathvariant="normal">PSNR</mi><mo>=</mo>
+              <mn>10</mn><mo>⋅</mo>
+              <msub><mi mathvariant="normal">log</mi><mn>10</mn></msub>
+              <mrow><mo fence="true">(</mo>
+                <mfrac><msup><mi mathvariant="normal">MAX</mi><mn>2</mn></msup><mi mathvariant="normal">MSE</mi></mfrac>
+              <mo fence="true">)</mo></mrow>
+            </math>
+          </div>
+          <p>donde MAX es el valor máximo posible de un píxel.</p>
+        </div>
+      </details>
+      <details class="term">
+        <summary>SSIM</summary>
+        <div class="guia-entry">
+          <p>El SSIM compara la luminancia, el contraste y la estructura de dos imágenes de forma cercana a la percepción visual humana, y vale 1 cuando son idénticas:</p>
+          <div class="guia-ecuacion">
+            <math display="block">
+              <mi mathvariant="normal">SSIM</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo>
+              <mfrac>
+                <mrow><mo fence="true">(</mo><mn>2</mn><msub><mi>μ</mi><mi>x</mi></msub><msub><mi>μ</mi><mi>y</mi></msub><mo>+</mo><msub><mi>C</mi><mn>1</mn></msub><mo fence="true">)</mo>
+                  <mo fence="true">(</mo><mn>2</mn><msub><mi>σ</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub><mo fence="true">)</mo></mrow>
+                <mrow><mo fence="true">(</mo><msubsup><mi>μ</mi><mi>x</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>μ</mi><mi>y</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>C</mi><mn>1</mn></msub><mo fence="true">)</mo>
+                  <mo fence="true">(</mo><msubsup><mi>σ</mi><mi>x</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>y</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub><mo fence="true">)</mo></mrow>
+              </mfrac>
+            </math>
+          </div>
+          <p>donde μ es la media, σ² la varianza, σₓᵧ la covarianza y C₁ y C₂ son constantes de estabilización.</p>
+        </div>
+      </details>
+      <details class="term">
+        <summary>LPIPS</summary>
+        <div class="guia-entry">
+          <p>Por último, LPIPS (<i>Learned Perceptual Image Patch Similarity</i>) mide la distancia perceptual entre dos imágenes a partir de las características que extrae una red profunda; a diferencia de PSNR y SSIM, un valor menor indica mayor similitud.</p>
+          <div class="guia-ecuacion">
+            <math display="block">
+              <mi mathvariant="normal">LPIPS</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo>
+              <munder><mo>∑</mo><mi>l</mi></munder>
+              <mfrac><mn>1</mn><mrow><msub><mi>H</mi><mi>l</mi></msub><msub><mi>W</mi><mi>l</mi></msub></mrow></mfrac>
+              <munder><mo>∑</mo><mrow><mi>h</mi><mo>,</mo><mi>w</mi></mrow></munder>
+              <msubsup><mrow><mo fence="true">‖</mo>
+                <mrow><msub><mi>w</mi><mi>l</mi></msub><mo>⊙</mo>
+                  <mo fence="true">(</mo>
+                  <msubsup><mover><mi>f</mi><mo>^</mo></mover><mrow><mi>x</mi><mo>,</mo><mi>h</mi><mi>w</mi></mrow><mi>l</mi></msubsup>
+                  <mo>−</mo>
+                  <msubsup><mover><mi>f</mi><mo>^</mo></mover><mrow><mi>y</mi><mo>,</mo><mi>h</mi><mi>w</mi></mrow><mi>l</mi></msubsup>
+                  <mo fence="true">)</mo></mrow>
+              <mo fence="true">‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
+            </math>
+          </div>
+          <p>donde f̂ˡₓ y f̂ˡᵧ son los mapas de características normalizados de la capa l para las imágenes x e y, wₗ es el vector de pesos por canal aprendido, ⊙ es el producto elemento a elemento y Hₗ × Wₗ es el tamaño espacial del mapa. A diferencia de PSNR y SSIM, un valor menor indica mayor similitud.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="glosario-categoria">
+      <h3>Modelos ligeros de reconocimiento facial</h3>
+      <p class="glosario-contexto">En la actualidad, los modelos basados en redes neuronales convolucionales (CNN) han demostrado un alto desempeño en tareas de reconocimiento facial debido a su capacidad para aprender automáticamente características discriminativas. No obstante, su rendimiento puede verse afectado por condiciones no controladas, como oclusiones, variaciones de iluminación, expresiones faciales, envejecimiento y especialmente imágenes de baja resolución. Por esta razón, se han desarrollado arquitecturas ligeras y eficientes como:</p>
+      <details class="term">
+        <summary>MobileFaceNet</summary>
+        <div class="guia-entry">
+          <p>MobileFaceNets es una familia de modelos CNN extremadamente eficientes que utilizan menos de 1 millón de parámetros, diseñados específicamente para la verificación facial en tiempo real con alta precisión en dispositivos móviles y sistemas embebidos. La arquitectura está inspirada por MobileNetV2, cuya estructura se basa en bloque residuales invertidos y convoluciones separables en profundidad, aunque MobileFaceNet implementa factores de expansión menores en las capas  bottleneck. La red toma imágenes de entrada RGB de 112 x 112 x 3 píxeles y produce un vector de embedding de 512 dimensiones, priorizando la eficiencia mediante convoluciones separables en profundidad para reducir el conteo de parámetros y bloques residuales invertidos para un flujo de información eficiente</p>
+        </div>
+      </details>
+      <details class="term">
+        <summary>GhostFaceNet</summary>
+        <div class="guia-entry">
+          <p>GhostFaceNet V2 es una arquitectura ligera de reconocimiento facial derivada de los modelos GhostNet, los cuales fueron diseñados para reducir el costo computacional de las redes neuronales mediante el uso de módulos Ghost. Estos módulos generan mapas de características utilizando operaciones de bajo costo, logrando representaciones similares a las obtenidas por convoluciones convencionales, pero con una menor cantidad de parámetros y FLOPs. La arquitectura recibe imágenes faciales alineadas de 112 x 112 x 3 píxeles y genera vectores de características (embeddings) altamente discriminativos para representar la identidad facial. Entre sus componentes más importantes se encuentran la capa Global Depthwise Convolution (GDC), utilizada para resaltar regiones faciales relevantes, y la función de activación PReLU, que mejora la capacidad de aprendizaje de características complejas.</p>
+        </div>
+      </details>
+      <details class="term">
+        <summary>ShuffleFaceNet</summary>
+        <div class="guia-entry">
+          <p>es una arquitectura ligera de reconocimiento facial basada en ShuffleNetV2, diseñada para ofrecer alta precisión con un bajo costo computacional en dispositivos móviles y sistemas embebidos. Su objetivo es reducir significativamente el número de parámetros y operaciones requeridas, manteniendo un rendimiento competitivo frente a modelos de mayor tamaño. Para adaptarse al reconocimiento facial, ShuffleFaceNet incorpora una capa Global Depth-wise Convolution (GDC) en reemplazo del tradicional Global Average Pooling (GAP), permitiendo asignar diferentes niveles de importancia a las regiones faciales más discriminativas. Además, utiliza la función de activación PReLU para mejorar la capacidad de representación de características complejas y generar embeddings faciales compactos de 128 dimensiones</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="glosario-categoria">
+      <h3>Resultados</h3>
+      <details class="term">
+        <summary>Rank-1 (<i>Rank-1 Identification Rate</i>)</summary>
+        <div class="guia-entry">
+          <p>Es una métrica especializada para evaluar escenarios de identificación facial (1:N), donde el sistema compara un rostro contra una galería de datos y genera un listado de posibles identidades ordenadas por su grado de confianza o similitud. Una prueba de Rank-1 se considera correcta únicamente si la identidad real del sujeto coincide con la primera posición, es decir, con el candidato de mayor puntuación (N=1). Se calcula como:</p>
+          <div class="guia-ecuacion">
+            <math display="block">
+              <mi mathvariant="normal">Rank-1</mi><mo>=</mo>
+              <mfrac>
+                <mtext>Número de identidades verdaderas en el rango 1</mtext>
+                <mtext>Número total de identidades evaluadas</mtext>
+              </mfrac>
+            </math>
+          </div>
+        </div>
+      </details>
+      <details class="term">
+        <summary>EER (<i>Equal Error Rate</i>)</summary>
+        <div class="guia-entry">
+          <p>Es el punto de umbral operativo en el que la Tasa de Falsa Aceptación (FAR) y la Tasa de Falso Rechazo (FRR) se igualan, es decir, FAR = FRR. Se utiliza como un indicador global del rendimiento de un sistema biométrico: cuanto menor es el porcentaje de EER, mayor es la precisión general del sistema. Formalmente:</p>
+          <div class="guia-ecuacion">
+            <math display="block">
+              <mi mathvariant="normal">EER</mi><mo>=</mo>
+              <mi mathvariant="normal">FAR</mi><mo>(</mo><msup><mi>τ</mi><mo>*</mo></msup><mo>)</mo><mo>=</mo>
+              <mi mathvariant="normal">FRR</mi><mo>(</mo><msup><mi>τ</mi><mo>*</mo></msup><mo>)</mo>
+            </math>
+          </div>
+          <p>donde τ* es el umbral en el que ambas tasas coinciden.</p>
+        </div>
+      </details>
+      <details class="term">
+        <summary>TAR (<i>True Accept Rate</i>)</summary>
+        <div class="guia-entry">
+          <p>También denominada <i>Genuine Acceptance Rate</i> (GAR) o <i>Verification Rate</i>, mide la proporción de entradas válidas, provenientes de usuarios autorizados, que el sistema identifica o verifica correctamente. Es una métrica fundamental en tareas de verificación (1:1) para evaluar la confiabilidad del sistema al reconocer a usuarios legítimos. Se calcula como:</p>
+          <div class="guia-ecuacion">
+            <math display="block">
+              <mi mathvariant="normal">TAR (GAR)</mi><mo>=</mo>
+              <mfrac><mtext>VP</mtext><mrow><mtext>VP</mtext><mo>+</mo><mtext>FN</mtext></mrow></mfrac>
+            </math>
+          </div>
+          <p>donde VP son los verdaderos positivos y FN los falsos negativos.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="guia-seccion" aria-labelledby="titulo-recorrido">
+    <h2 id="titulo-recorrido">Recorrido</h2>
+
+    <ol class="guia-cuadricula" id="guia-cuadricula">
+      <li class="guia-tarjeta" data-tarjeta>
+        <svg class="guia-tarjeta__icono" viewBox="0 0 120 84" aria-hidden="true" focusable="false">
+          <rect class="c1-marco" x="20" y="10" width="80" height="64"/>
+          <path class="c1-rostro" pathLength="100" d="M60 22 C70 22 76 31 76 42 C76 55 69 65 60 65 C51 65 44 55 44 42 C44 31 50 22 60 22 Z"/>
+          <path class="c1-rostro" pathLength="100" d="M48 71 C52 66 56 65 60 65 C64 65 68 66 72 71"/>
+        </svg>
+        <span class="guia-tarjeta__etiqueta">La imagen de prueba</span>
+      </li>
+      <li class="guia-tarjeta" data-tarjeta>
+        <svg class="guia-tarjeta__icono" viewBox="0 0 120 84" aria-hidden="true" focusable="false">
+          <rect class="c2-marco" x="20" y="10" width="80" height="64"/>
+          <path class="c2-rostro" d="M60 22 C70 22 76 31 76 42 C76 55 69 65 60 65 C51 65 44 55 44 42 C44 31 50 22 60 22 Z"/>
+          <g class="c2-dano">
+            <path d="M34 30 q8 -5 16 0 t16 0 t16 0"/>
+            <path d="M32 44 q10 -5 20 0 t20 0 t16 0"/>
+            <path d="M36 58 q8 -5 16 0 t16 0"/>
+          </g>
+        </svg>
+        <span class="guia-tarjeta__etiqueta guia-tarjeta__etiqueta--pendiente">[PENDIENTE]</span>
+      </li>
+      <li class="guia-tarjeta" data-tarjeta>
+        <svg class="guia-tarjeta__icono" viewBox="0 0 120 84" aria-hidden="true" focusable="false">
+          <g class="c3-marco">
+            <rect class="c3-borde" x="24" y="12" width="72" height="52"/>
+            <path class="c3-rostro" d="M60 24 C68 24 73 31 73 41 C73 52 68 60 60 60 C52 60 47 52 47 41 C47 31 52 24 60 24 Z"/>
+            <path class="c3-rostro" d="M50 66 C52 64 56 63 60 63 C64 63 68 64 70 66"/>
+          </g>
+          <rect class="c3-banda" x="24" y="72" width="72" height="10"/>
+          <g class="c3-marcas">
+            <line x1="34" y1="79" x2="34" y2="74"/>
+            <line x1="44" y1="79" x2="44" y2="72.5"/>
+            <line x1="54" y1="79" x2="54" y2="76"/>
+            <line x1="64" y1="79" x2="64" y2="71.5"/>
+            <line x1="74" y1="79" x2="74" y2="73.5"/>
+            <line x1="84" y1="79" x2="84" y2="75"/>
+          </g>
+        </svg>
+        <span class="guia-tarjeta__etiqueta">Preprocesamiento</span>
+      </li>
+      <li class="guia-tarjeta" data-tarjeta>
+        <svg class="guia-tarjeta__icono" viewBox="0 0 120 84" aria-hidden="true" focusable="false">
+          <path class="c4-flujo" pathLength="100" d="M20 40 C34 22 46 58 62 40 C76 24 90 56 104 40"/>
+          <circle class="c4-nodo" cx="20" cy="40" r="3"/>
+          <circle class="c4-nodo" cx="62" cy="40" r="3"/>
+          <circle class="c4-nodo" cx="104" cy="40" r="3"/>
+          <g class="c4-fila">
+            <line class="c4-marca" x1="28" y1="72" x2="40" y2="72"/>
+            <line class="c4-marca" x1="46" y1="72" x2="58" y2="72"/>
+            <line class="c4-marca" x1="64" y1="72" x2="76" y2="72"/>
+            <line class="c4-marca" x1="82" y1="72" x2="94" y2="72"/>
+          </g>
+        </svg>
+        <span class="guia-tarjeta__etiqueta">La red extrae un vector del rostro</span>
+      </li>
+      <li class="guia-tarjeta" data-tarjeta>
+        <svg class="guia-tarjeta__icono" viewBox="0 0 120 84" aria-hidden="true" focusable="false">
+          <g class="c5-unidad">
+            <line class="c5-marca" x1="30" y1="18" x2="30" y2="24"/>
+            <circle class="c5-punto" cx="30" cy="28" r="2.4"/>
+          </g>
+          <g><line class="c5-marca" x1="45" y1="12" x2="45" y2="24"/><circle class="c5-punto" cx="45" cy="28" r="2.4"/></g>
+          <g><line class="c5-marca" x1="60" y1="17" x2="60" y2="24"/><circle class="c5-punto" cx="60" cy="28" r="2.4"/></g>
+          <g><line class="c5-marca" x1="75" y1="13" x2="75" y2="24"/><circle class="c5-punto" cx="75" cy="28" r="2.4"/></g>
+          <g><line class="c5-marca" x1="90" y1="19" x2="90" y2="24"/><circle class="c5-punto" cx="90" cy="28" r="2.4"/></g>
+          <g><line class="c5-marca" x1="30" y1="34" x2="30" y2="40"/><circle class="c5-punto" cx="30" cy="44" r="2.4"/></g>
+          <g><line class="c5-marca" x1="45" y1="33" x2="45" y2="40"/><circle class="c5-punto" cx="45" cy="44" r="2.4"/></g>
+          <g><line class="c5-marca" x1="60" y1="36" x2="60" y2="40"/><circle class="c5-punto" cx="60" cy="44" r="2.4"/></g>
+          <g><line class="c5-marca" x1="75" y1="32" x2="75" y2="40"/><circle class="c5-punto" cx="75" cy="44" r="2.4"/></g>
+          <g><line class="c5-marca" x1="90" y1="35" x2="90" y2="40"/><circle class="c5-punto" cx="90" cy="44" r="2.4"/></g>
+          <g><line class="c5-marca" x1="30" y1="50" x2="30" y2="56"/><circle class="c5-punto" cx="30" cy="60" r="2.4"/></g>
+          <g><line class="c5-marca" x1="45" y1="47" x2="45" y2="56"/><circle class="c5-punto" cx="45" cy="60" r="2.4"/></g>
+          <g><line class="c5-marca" x1="60" y1="52" x2="60" y2="56"/><circle class="c5-punto" cx="60" cy="60" r="2.4"/></g>
+          <g><line class="c5-marca" x1="75" y1="46" x2="75" y2="56"/><circle class="c5-punto" cx="75" cy="60" r="2.4"/></g>
+          <g><line class="c5-marca" x1="90" y1="49" x2="90" y2="56"/><circle class="c5-punto" cx="90" cy="60" r="2.4"/></g>
+          <g><line class="c5-marca" x1="30" y1="66" x2="30" y2="72"/><circle class="c5-punto" cx="30" cy="76" r="2.4"/></g>
+          <g><line class="c5-marca" x1="45" y1="63" x2="45" y2="72"/><circle class="c5-punto" cx="45" cy="76" r="2.4"/></g>
+          <g><line class="c5-marca" x1="60" y1="68" x2="60" y2="72"/><circle class="c5-punto" cx="60" cy="76" r="2.4"/></g>
+          <g><line class="c5-marca" x1="75" y1="62" x2="75" y2="72"/><circle class="c5-punto" cx="75" cy="76" r="2.4"/></g>
+          <g><line class="c5-marca" x1="90" y1="65" x2="90" y2="72"/><circle class="c5-punto" cx="90" cy="76" r="2.4"/></g>
+        </svg>
+        <span class="guia-tarjeta__etiqueta">La cabeza de clasificación puntúa a las 40 personas</span>
+      </li>
+      <li class="guia-tarjeta" data-tarjeta>
+        <svg class="guia-tarjeta__icono" viewBox="0 0 120 84" aria-hidden="true" focusable="false">
+          <line class="c6-base" x1="22" y1="74" x2="106" y2="74"/>
+          <rect class="c6-barra c6-barra--senal" x="28" y="34" width="10" height="40"/>
+          <rect class="c6-barra" x="45" y="46" width="10" height="28"/>
+          <rect class="c6-barra" x="62" y="40" width="10" height="34"/>
+          <rect class="c6-barra" x="79" y="52" width="10" height="22"/>
+          <rect class="c6-barra" x="96" y="44" width="10" height="30"/>
+        </svg>
+        <span class="guia-tarjeta__etiqueta">El resultado</span>
+      </li>
+    </ol>
+
+    <div class="guia-recorrido">
+      <article class="paso-guia" data-paso id="paso-guia-1" aria-labelledby="titulo-paso-guia-1">
+        <span class="marca" aria-hidden="true">01</span>
+        <div class="paso-guia__cuerpo">
+          <h3 id="titulo-paso-guia-1">La imagen de prueba</h3>
+          <p>Cada prueba parte de una fotografía del conjunto ORL (AT&T): un rostro en escala de grises perteneciente a uno de los 40 sujetos. Para la demo se usa la imagen de Testing de cada sujeto, que el modelo no vio durante el entrenamiento. Esa imagen puede estar en su versión original, degradada (escala x2 o x4) o mejorada con una técnica de super-resolución.</p>
+        </div>
+      </article>
+
+      <article class="paso-guia" data-paso id="paso-guia-2" aria-labelledby="titulo-paso-guia-2">
+        <span class="marca" aria-hidden="true">02</span>
+        <div class="paso-guia__cuerpo">
+          <h3 id="titulo-paso-guia-2">[PENDIENTE]</h3>
+          <p>Las técnicas de mejora de imagen o denominadas como Super-Resolution es una tecnología utilizada para enfocar imágenes fuera de foco o suavizar bordes irregulares en imágenes que han sido ampliadas mediante un proceso de escalado general, proporcionando así una imagen con resolución de alta calidad. Su objetivo principal es reconstruir una imagen de alta resolución (HR) a partir de una o varias imágenes de baja resolución (LR), recuperando los detalles finos y la información de alta frecuencia que se pierden durante el proceso de degradación.</p>
+        </div>
+      </article>
+
+      <article class="paso-guia" data-paso id="paso-guia-3" aria-labelledby="titulo-paso-guia-3">
+        <span class="marca" aria-hidden="true">03</span>
+        <div class="paso-guia__cuerpo">
+          <h3 id="titulo-paso-guia-3">Preprocesamiento</h3>
+          <p>Antes de entrar a la red, la imagen se convierte a escala de grises, se redimensiona al tamaño de entrada de cada modelo (112 × 92 píxeles para MobileFaceNet y 112 × 112 para ShuffleFaceNet y GhostFaceNetV2) y se normaliza para que sus valores queden en un rango estable. [VERIFICAR: tu código normaliza con media 0,5 y desviación 0,5; confirma si quieres mencionarlo.]</p>
+        </div>
+      </article>
+
+      <article class="paso-guia" data-paso id="paso-guia-4" aria-labelledby="titulo-paso-guia-4">
+        <span class="marca" aria-hidden="true">04</span>
+        <div class="paso-guia__cuerpo">
+          <h3 id="titulo-paso-guia-4">La red extrae un vector del rostro</h3>
+          <p>La red neuronal convolucional analiza la imagen y la resume en un vector de números, llamado embedding, que representa los rasgos del rostro. Dos imágenes de la misma persona deberían producir vectores parecidos. [VERIFICAR: la dimensión del vector (128) según tu implementación; tu texto de MobileFaceNet de la tesis menciona 512.]</p>
+        </div>
+      </article>
+
+      <article class="paso-guia" data-paso id="paso-guia-5" aria-labelledby="titulo-paso-guia-5">
+        <span class="marca" aria-hidden="true">05</span>
+        <div class="paso-guia__cuerpo">
+          <h3 id="titulo-paso-guia-5">La cabeza de clasificación puntúa a las 40 personas</h3>
+          <p>Sobre ese vector, una capa final calcula una puntuación para cada una de las 40 personas del conjunto. Según el experimento, esta capa se entrena con Cross-Entropy, que clasifica directamente, o con ArcFace, que compara el vector con un centro por persona y favorece que las clases queden bien separadas. [VERIFICAR: la descripción de ArcFace, con tus propias palabras de la tesis.]</p>
+        </div>
+      </article>
+
+      <article class="paso-guia" data-paso id="paso-guia-6" aria-labelledby="titulo-paso-guia-6">
+        <span class="marca" aria-hidden="true">06</span>
+        <div class="paso-guia__cuerpo">
+          <h3 id="titulo-paso-guia-6">El resultado</h3>
+          <p>Las puntuaciones se convierten en probabilidades. El Top-1 es la persona con mayor probabilidad y el Top-5 son las cinco más probables. La confianza es la probabilidad asignada al Top-1; si es menor de 50 %, la predicción se marca como poco fiable. La precisión reportada es la que se obtuvo en la tesis para ese modelo y condición, y no se recalcula aquí. Cuando el conjunto de prueba no coincide con aquel con el que se entrenó el modelo, se trata de una prueba de generalización.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="guia-nav">
+      <button type="button" id="btn-anterior">Anterior</button>
+      <button type="button" id="btn-siguiente">Siguiente</button>
+      <button type="button" id="btn-pausa">Pausar</button>
+      <p class="guia-estado" id="guia-estado" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <p class="guia-volver"><a href="index.html">Volver a la demo</a></p>
+</main>
+
+<footer>
+  <p class="apoyo">Las predicciones provienen de datos precalculados. Para la trazabilidad de los resultados puede consultarse el repositorio:
+  <a href="https://github.com/Abel214/Tecnicas_de_mejora_de_imagen_low_resolution" target="_blank" rel="noopener noreferrer">https://github.com/Abel214/Tecnicas_de_mejora_de_imagen_low_resolution</a></p>
+</footer>
+<script src="js/guia.js"></script>
+</body>
+</html>

@@ -639,3 +639,325 @@ footer em { color: var(--tinta-media); }
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------- */
+/* Guía «¿Cómo funciona?» (2026-11-04)                               */
+/* Misma paleta y componentes; reutiliza .masthead, .marca y tokens. */
+/* ---------------------------------------------------------------- */
+
+.enlace-guia {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  padding: 0.7rem 0.9rem 0.65rem;
+  border: 1px solid var(--linea);
+  background: var(--papel-alto);
+  text-decoration: none;
+  text-align: center;
+}
+.enlace-guia__icono { color: var(--linea-fuerte); }
+.enlace-guia__texto {
+  color: var(--acento);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.enlace-guia:hover .enlace-guia__texto { color: var(--tinta); }
+
+/* Página */
+.guia { max-width: 70ch; padding-bottom: 3rem; }
+.guia-seccion { margin-bottom: clamp(2rem, 4vw, 2.75rem); }
+.guia h2 { margin-bottom: 0.9rem; font-size: 1.0625rem; letter-spacing: 0.07em; }
+.guia-aclaracion {
+  margin: 0 0 clamp(1.75rem, 3vw, 2.5rem);
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--acento);
+  background: var(--acento-fondo);
+  color: var(--tinta);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.guia-prosa {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+/* Glosario */
+.glosario-categoria { margin: 0 0 1.4rem; }
+.glosario-categoria h3 {
+  margin: 0 0 0.7rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--linea);
+  color: var(--tinta-media);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.glosario-contexto {
+  margin: 0 0 0.75rem;
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+details.term {
+  border: 1px solid var(--linea);
+  background: var(--papel-alto);
+}
+details.term + details.term { border-top: 0; }
+details.term summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--tinta);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+details.term summary::-webkit-details-marker { display: none; }
+details.term summary::before {
+  flex: none;
+  width: 1.1rem;
+  color: var(--tinta-suave);
+  font-weight: 400;
+  content: "+";
+}
+details.term[open] summary::before { content: "−"; }
+details.term summary:hover { background: var(--papel-hundido); }
+details.term summary:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: -2px;
+}
+details.term .guia-entry {
+  padding: 0.1rem 0.9rem 0.9rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+details.term .guia-entry p { margin: 0.55rem 0; }
+details.term .guia-entry img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.7rem 0 0.3rem;
+  border: 1px solid var(--linea);
+  background: var(--papel-hundido);
+}
+
+/* Ecuaciones (MathML nativo, sin dependencias) */
+.guia-ecuacion {
+  margin: 0.7rem 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--linea);
+  background: var(--papel-hundido);
+  overflow-x: auto;
+}
+.guia-ecuacion math { margin: 0.35rem 0; font-size: 0.9375rem; }
+
+/* Recorrido */
+.guia-cuadricula {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+.guia-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.5rem;
+  border: 1px solid var(--linea);
+  background: var(--papel-alto);
+  text-align: center;
+}
+.guia-tarjeta[aria-current="step"] { border-color: var(--acento); }
+.guia-tarjeta__icono { display: block; width: 100%; height: auto; }
+.guia-tarjeta__etiqueta {
+  color: var(--tinta-media);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.guia-tarjeta[aria-current="step"] .guia-tarjeta__etiqueta { color: var(--tinta); }
+.guia-tarjeta__etiqueta--pendiente { color: var(--pend); }
+
+/* Iconos de las tarjetas */
+.c1-marco, .c2-marco, .c3-borde { fill: var(--papel-hundido); stroke: var(--borde); stroke-width: 1; }
+.c1-rostro, .c2-rostro, .c3-rostro {
+  fill: none;
+  stroke: var(--tinta-media);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.c1-rostro[pathLength] { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.c2-dano { fill: none; stroke: var(--tinta-suave); stroke-width: 1.1; opacity: 0.9; }
+.c3-marco { transform-box: fill-box; transform-origin: center; }
+.c3-banda { fill: none; stroke: var(--linea-fuerte); stroke-width: 1; }
+.c3-marcas line { stroke: var(--tinta-media); stroke-width: 1.6; }
+.c3-marcas { transform-box: fill-box; transform-origin: bottom center; }
+.c4-flujo {
+  fill: none;
+  stroke: var(--tinta-media);
+  stroke-width: 1.2;
+  stroke-dasharray: 18 82;
+}
+.c4-nodo { fill: var(--papel-alto); stroke: var(--tinta-media); stroke-width: 1.2; }
+.c4-marca { stroke: var(--tinta-media); stroke-width: 3; stroke-linecap: round; opacity: 0.3; }
+.c5-marca { stroke: var(--tinta-suave); stroke-width: 1.4; transform-box: fill-box; transform-origin: bottom center; }
+.c5-punto { fill: var(--tinta-media); }
+.c6-base { stroke: var(--borde); stroke-width: 1; }
+.c6-barra { fill: var(--pista); transform-box: fill-box; transform-origin: bottom center; }
+.c6-barra--senal { fill: var(--acento); }
+
+/* Animaciones: solo la tarjeta con aria-current="step" se mueve. */
+.guia-tarjeta[aria-current="step"] .c1-rostro[pathLength] { animation: guia-trazo 2.4s ease-in-out infinite alternate; }
+.guia-tarjeta[aria-current="step"] .c2-dano { animation: guia-reparacion 2.8s ease-in-out infinite; }
+.guia-tarjeta[aria-current="step"] .c3-marco { animation: guia-escalado 2.8s ease-in-out infinite; }
+.guia-tarjeta[aria-current="step"] .c3-marcas { animation: guia-banda 2.8s ease-in-out infinite; }
+.guia-tarjeta[aria-current="step"] .c4-flujo { animation: guia-flujo 2.2s linear infinite; }
+.guia-tarjeta[aria-current="step"] .c4-marca { animation: guia-brillo 2.2s ease-in-out infinite; }
+.guia-tarjeta[aria-current="step"] .c4-marca:nth-of-type(2) { animation-delay: 0.28s; }
+.guia-tarjeta[aria-current="step"] .c4-marca:nth-of-type(3) { animation-delay: 0.56s; }
+.guia-tarjeta[aria-current="step"] .c4-marca:nth-of-type(4) { animation-delay: 0.84s; }
+.guia-tarjeta[aria-current="step"] .c5-marca { animation: guia-latido 1.8s ease-in-out infinite alternate; }
+.guia-tarjeta[aria-current="step"] .c5-unidad:nth-child(2n) .c5-marca { animation-delay: 0.35s; }
+.guia-tarjeta[aria-current="step"] .c5-unidad:nth-child(3n) .c5-marca { animation-delay: 0.7s; animation-duration: 2.1s; }
+.guia-tarjeta[aria-current="step"] .c5-unidad:nth-child(5n) .c5-marca { animation-delay: 1.05s; }
+.guia-tarjeta[aria-current="step"] .c6-barra { animation: guia-crecer 2.8s ease-in-out infinite; }
+.guia-tarjeta[aria-current="step"] .c6-barra:nth-of-type(2) { animation-delay: 0.24s; }
+.guia-tarjeta[aria-current="step"] .c6-barra:nth-of-type(3) { animation-delay: 0.48s; }
+.guia-tarjeta[aria-current="step"] .c6-barra:nth-of-type(4) { animation-delay: 0.72s; }
+.guia-tarjeta[aria-current="step"] .c6-barra:nth-of-type(5) { animation-delay: 0.96s; }
+
+@keyframes guia-trazo {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes guia-reparacion {
+  0%, 18% { opacity: 0.9; }
+  55%, 75% { opacity: 0; }
+  100% { opacity: 0.9; }
+}
+@keyframes guia-escalado {
+  0%, 100% { transform: scale(1.12); }
+  50% { transform: scale(1); }
+}
+@keyframes guia-banda {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+@keyframes guia-flujo {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
+@keyframes guia-brillo {
+  0%, 100% { opacity: 0.3; }
+  45% { opacity: 1; }
+}
+@keyframes guia-latido {
+  from { transform: scaleY(0.5); }
+  to { transform: scaleY(1); }
+}
+@keyframes guia-crecer {
+  0% { transform: scaleY(0.12); }
+  55%, 100% { transform: scaleY(1); }
+}
+
+/* Pausa global de las tarjetas (controlada por guia.js). */
+.guia-pausa .guia-tarjeta svg * { animation-play-state: paused !important; }
+
+.paso-guia {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: 0.35rem 0;
+}
+.paso-guia h3 {
+  margin: 0.1rem 0 0.6rem;
+  color: var(--tinta);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.paso-guia__cuerpo p {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.guia-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linea);
+}
+.guia-nav button {
+  min-height: 2.4rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--borde);
+  background: var(--papel-hundido);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.guia-nav button:disabled {
+  color: var(--deshab);
+  border-color: var(--linea);
+  cursor: not-allowed;
+}
+.guia-nav button:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+#guia-estado {
+  margin: 0 0 0 auto;
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+}
+#guia-estado:empty { display: none; }
+.guia-volver {
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linea);
+}
+
+@media (max-width: 640px) {
+  .enlace-guia {
+    align-self: flex-start;
+    flex-direction: row;
+    gap: 0.45rem;
+    padding: 0.55rem 0.75rem;
+  }
+  .enlace-guia__texto { font-size: 0.75rem; }
+  .guia-cuadricula { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guia-tarjeta { padding: 0.45rem 0.35rem; }
+  .guia-tarjeta__etiqueta { font-size: 0.6875rem; }
+  .guia-nav { align-items: center; }
+  #guia-estado { width: 100%; margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guia-tarjeta svg,
+  .guia-tarjeta svg * { animation: none !important; transition: none !important; }
+  #btn-pausa { display: none; }
+}
