@@ -72,7 +72,14 @@ body {
   color: var(--tinta);
 }
 
-a { color: var(--acento); }
+a {
+  color: var(--acento);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+a:not(.salto-contenido):hover { color: var(--tinta); }
 
 .salto-contenido {
   position: absolute;
@@ -369,12 +376,14 @@ option:disabled { color: var(--deshab); }
 }
 
 .nota-metodo {
+  max-width: 70ch;
   margin: 1.25rem 0 0;
   padding-top: 0.75rem;
   border-top: 1px solid var(--linea);
   color: var(--tinta-suave);
   font-size: 0.75rem;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 /* ---------------------------------------------------------------- */
@@ -537,7 +546,7 @@ body:has(#sel-experimento option:checked[data-nota-divergencia]:not([data-nota-d
 }
 .tabla-reporte tr:nth-child(2) td {
   font-size: 1.0625rem;
-  font-weight: 600;
+  font-weight: 400;
 }
 .tabla-reporte tr:nth-child(2):has(.ok) { background: var(--ok-fondo); }
 .tabla-reporte tr:nth-child(2):has(.mal) { background: var(--mal-fondo); }
@@ -588,6 +597,7 @@ footer .apoyo {
   margin: 0;
   font-size: 0.8125rem;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 footer em { color: var(--tinta-media); }
 

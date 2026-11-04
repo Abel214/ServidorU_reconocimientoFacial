@@ -366,7 +366,7 @@
       },
       "numeric": {
         "displayName": "Numeric",
-        "purpose": "Veredicto y precisión reportada."
+        "purpose": "Precisión reportada; el veredicto usa 700 dentro de span.ok/span.mal."
       },
       "mono": {
         "displayName": "Mono",
@@ -455,8 +455,8 @@
       "kind": "custom",
       "refersTo": "tabla-reporte",
       "description": "Tabla de cinco filas; el veredicto y la precisión reportada llevan el peso visual.",
-      "html": "<table class=\"ds-tabla\"><tr><th>SUJETO REAL</th><td>s1</td></tr><tr class=\"ds-fila-ok\"><th>PREDICCIÓN TOP-1</th><td><span class=\"ds-ok\">✓ correcto — modelo dijo s1</span></td></tr><tr><th>CONFIANZA</th><td>78.54 %</td></tr><tr class=\"ds-fila-precision\"><th>PRECISIÓN REPORTADA</th><td>97.50 %</td></tr><tr><th>CHECKPOINT</th><td class=\"ds-checkpoint\">CLAHE x2 (CE)</td></tr></table>",
-      "css": ".ds-tabla { width: 100%; border-collapse: collapse; font-family: system-ui, \"Segoe UI\", Roboto, \"Noto Sans\", sans-serif; font-variant-numeric: tabular-nums; } .ds-tabla th, .ds-tabla td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--linea, #C3D3D3); text-align: left; vertical-align: baseline; } .ds-tabla th { width: 42%; color: var(--tinta-suave, #4D5E63); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; } .ds-tabla td { color: var(--tinta, #172B30); font-size: 0.9375rem; } .ds-fila-ok { background: var(--ok-fondo, #E1F6E9); } .ds-fila-ok td { font-size: 1.0625rem; font-weight: 600; } .ds-ok { color: var(--ok, #085C38); font-weight: 700; } .ds-fila-precision { background: var(--acento-fondo, #D6F2EF); } .ds-fila-precision th, .ds-fila-precision td { border-top: 2px solid var(--acento, #006762); } .ds-fila-precision td { font-size: 1.0625rem; font-weight: 600; } .ds-checkpoint { color: var(--tinta-media, #384B50); font-family: ui-monospace, \"Cascadia Mono\", Consolas, monospace; font-size: 0.8125rem; }"
+      "html": "<table class=\"ds-tabla\"><tr><th>SUJETO REAL</th><td>s1</td></tr><tr class=\"ds-fila-ok\"><th>PREDICCIÓN TOP-1</th><td><span class=\"ds-ok\">✓ correcto.</span> El modelo predice que el sujeto es: s1</td></tr><tr><th>CONFIANZA</th><td>78.54 %</td></tr><tr class=\"ds-fila-precision\"><th>PRECISIÓN REPORTADA</th><td>97.50 %</td></tr><tr><th>CHECKPOINT</th><td class=\"ds-checkpoint\">CLAHE x2 (CE)</td></tr></table>",
+      "css": ".ds-tabla { width: 100%; border-collapse: collapse; font-family: system-ui, \"Segoe UI\", Roboto, \"Noto Sans\", sans-serif; font-variant-numeric: tabular-nums; } .ds-tabla th, .ds-tabla td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--linea, #C3D3D3); text-align: left; vertical-align: baseline; } .ds-tabla th { width: 42%; color: var(--tinta-suave, #4D5E63); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; } .ds-tabla td { color: var(--tinta, #172B30); font-size: 0.9375rem; } .ds-fila-ok { background: var(--ok-fondo, #E1F6E9); } .ds-fila-ok td { font-size: 1.0625rem; font-weight: 400; } .ds-ok { color: var(--ok, #085C38); font-weight: 700; } .ds-fila-precision { background: var(--acento-fondo, #D6F2EF); } .ds-fila-precision th, .ds-fila-precision td { border-top: 2px solid var(--acento, #006762); } .ds-fila-precision td { font-size: 1.0625rem; font-weight: 600; } .ds-checkpoint { color: var(--tinta-media, #384B50); font-family: ui-monospace, \"Cascadia Mono\", Consolas, monospace; font-size: 0.8125rem; }"
     }
   ],
   "narrative": {

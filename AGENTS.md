@@ -116,12 +116,13 @@ dataset/
 
 - 45 checkpoints auditados con `validate_accuracy.py`: **44 coinciden** con la referencia (±2.5 pp).
 - PENDIENTE: MobileFaceNet `SR x2 (CE)` usa `best_mobilefacenet_experimento2_sr_x2_v2.pth` (es el checkpoint del fine-tuning correcto para la tesis) y mide **35 %** vs 92.5 % reportado; causa sin resolver. Mantener `"verificado": false` en config.json (la web lo muestra con su nota de divergencia); NO cambiar el mapeo al `_sr_x2.pth` (v1) — decisión del usuario 2026-11-03.
-- UI de la web: lógica terminada y probada en navegador (flujos correcto, incorrecto, generalización, deshabilitados, notas); CSS mínimo a propósito, pendiente de la fase de diseño.
+- UI de la web: lógica terminada y probada en navegador (flujos correcto, incorrecto, generalización, deshabilitados, notas); diseño «Ficha de laboratorio» aplicado (ver `DESIGN.md`).
 
 ## Fase de diseño (Impeccable)
 
 - El diseño se hace con comandos de Impeccable (ver PRODUCT.md).
 - Se puede cambiar: HTML estructural (`web/index.html`), `web/css/styles.css`, textos de interfaz.
-- NO tocar: `web/js/app.js`, `web/data/config.json`, JSON de predicciones, `utils/`, `models/` ni las reglas de negocio anteriores.
+- NO tocar: `web/js/app.js` (salvo textos de interfaz; ver excepción), `web/data/config.json`, JSON de predicciones, `utils/`, `models/` ni las reglas de negocio anteriores.
+- **Excepción autorizada (2026-11-04)**: `web/js/app.js` se modificó **solo en textos de interfaz** — placeholders de los selectores sin guiones y frase del veredicto («✓ correcto.» / «✗ incorrecto.» + «El modelo predice que el sujeto es: sX» en peso normal, añadida como nodo de texto tras el `span.ok`/`span.mal`). No se tocó lógica, selectores, clases ni la estructura general del DOM. Cualquier otro cambio en `app.js` sigue prohibido.
 - Tras cada cambio de diseño: `python -m http.server 8000 --directory web` y probar: caso correcto, incorrecto, aviso de generalización, combinación deshabilitada y confianza baja.
 - Al terminar: `npx impeccable detect web/`.

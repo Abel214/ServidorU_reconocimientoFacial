@@ -147,10 +147,10 @@ function limpiar(sel) {
 
 function CFGTextoVacio(id) {
   switch (id) {
-    case "sel-conjunto": return "— elige un conjunto de prueba —";
-    case "sel-sujeto": return "— elige un sujeto —";
-    case "sel-modelo": return "— elige un modelo —";
-    case "sel-experimento": return "— elige un experimento —";
+    case "sel-conjunto": return "Elige un conjunto de prueba";
+    case "sel-sujeto": return "Elige un sujeto";
+    case "sel-modelo": return "Elige un modelo";
+    case "sel-experimento": return "Elige un experimento";
     default: return "—";
   }
 }
@@ -240,8 +240,9 @@ async function evaluar() {
   tabla.append(
     filaReporte("Sujeto real", sujeto),
     filaReporte("Predicción Top-1",
-      `${correcto ? "✓ correcto" : "✗ incorrecto"} — modelo dijo ${pred.top1}`,
-      correcto ? "ok" : "mal"),
+      correcto ? "✓ correcto." : "✗ incorrecto.",
+      correcto ? "ok" : "mal",
+      `El modelo predice que el sujeto es: ${pred.top1}`),
     filaReporte("Confianza", `${pred.conf} %` +
       (bajaConfianza ? ` — predicción poco fiable (< ${CFG.umbral_confianza} %)` : "")),
     filaReporte("Precisión reportada (referencia, no recalculada)", doc.accuracy),
@@ -293,7 +294,7 @@ async function evaluar() {
   resultado.append(tabla);
 }
 
-function filaReporte(etiqueta, valor, clase) {
+function filaReporte(etiqueta, valor, clase, sufijo) {
   const tr = document.createElement("tr");
   const th = document.createElement("th");
   th.scope = "row";
@@ -304,6 +305,7 @@ function filaReporte(etiqueta, valor, clase) {
     span.className = clase;
     span.textContent = valor;
     td.append(span);
+    if (sufijo) td.append(document.createTextNode(` ${sufijo}`));
   } else {
     td.textContent = valor;
   }

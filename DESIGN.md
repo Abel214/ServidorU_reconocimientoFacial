@@ -164,7 +164,8 @@ Paleta «Restrained»: neutros teñidos del mundo menta, un acento de señal y c
 - **Label** (600, 0.8125rem): etiquetas de campo y notas.
 - **Caption** (500, 0.75rem, +0.06em, mayúsculas): metadatos del masthead y nota de método.
 - **Micro** (600, 0.6875rem, +0.07em, mayúsculas): marcas de paso y etiquetas de la ficha.
-- **Numeric** (600, 1.0625rem, tabular): veredicto y precisión reportada.
+- **Numeric** (600, 1.0625rem, tabular): precisión reportada.
+- **Verdict** (700, 1.0625rem): `span.ok` / `span.mal`; la frase explicativa continúa en peso normal 400.
 
 ### Named Rules
 **La regla de las cifras tabulares.** Todo número usa `font-variant-numeric: tabular-nums`; las columnas de probabilidad se alinean a la derecha.
@@ -213,7 +214,7 @@ Forma ortogonal estricta: **radio 0** en paneles, controles, marcas y barras. Lo
 
 ### Tabla de reporte
 - **Filas:** sujeto real, predicción Top-1, confianza, precisión reportada, checkpoint.
-- **Veredicto:** fila 2 teñida de `--ok-fondo` o `--mal-fondo` según `.ok` / `.mal`; símbolo ✓/✗ dentro del texto.
+- **Veredicto:** fila 2 teñida de `--ok-fondo` o `--mal-fondo` según `.ok` / `.mal`; el símbolo y la palabra van en 700 dentro del span y la explicación («El modelo predice que el sujeto es: sX») sigue en 400.
 - **Precisión reportada:** fila 4 sobre `--acento-fondo` con borde superior de 2px `--acento`.
 - **Checkpoint:** monoespaciado, `--tinta-media`.
 
