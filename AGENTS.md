@@ -18,15 +18,36 @@ Flujo: `app.py` (solo UI, una función `main`) → `utils/inference.py` (registr
 - `models/checkpoints/` NO es código: solo pesos `.pth`, organizados en `Pesos MobileFacenet`, `Pesos ShuffleFacenet`, `Pesos GhostFacenetV2` (Windows ignora case, así que `DIR_SHUFFLE = "Pesos ShuffleFaceNet"` en inference.py funciona igual).
 - `utils/preprocessing.py` está **vacío** y `utils/degradation.py` ya no existe (queda su `.pyc` huérfano). No importarlos.
 - La app registra checkpoints en el dict `CHECKPOINTS`, pero los pesos reales deben existir en disco (`best_*_experimento{2,3,4}_*.pth`); apuntar a uno inexistente lanza `FileNotFoundError`.
-- El checkpoint puede ser un dict con claves `model` / `arcface`, o un state_dict plano — `cargar_modelo` maneja ambos y siempre carga con `strict=False` (keys faltantes **fallan en silencio**, no hay error de shape).
+- `cargar_modelo` carga con **auditoría estricta** (`_cargar_estado_auditado`): lanza `RuntimeError` ante cualquier clave missing/unexpected que no esté en `EXCEPCIONES_AUDITORIA` (vacía por defecto; solo añadir entradas con comentario que explique qué checkpoint y por qué). Antes se usaba `strict=False` y enmascaró dos bugs reales (orden de clases y cabeza ArcFace perdida); no volver atrás.
 
 ## Familias / clases / tamaño de imagen
 
-- Clases = `s1…s40` ordenadas **alfabéticamente** (`NUM_CLASSES = 40`), replicando el orden que vio `ImageFolder` al entrenar. No reordenar ni renombrar sujetos.
+- Clases = `s1…s40` (`NUM_CLASSES = 40`). **El orden índice→clase depende de la familia** (verificado empíricamente, 2026-11-03, con `validate_accuracy.py`):
+
+  | familia          | orden índice→clase       | verificación |
+  |------------------|--------------------------|--------------|
+  | MobileFaceNet    | **NUMÉRICO** (`idx i` → `s{i+1}`) | 40/40 ORL, 39/40 CLAHE x2, 37/40 CLAHE x2 ArcFace = tesis exacta |
+  | ShuffleFaceNet   | **ALFABÉTICO** (ImageFolder: s1, s10, s11, …, s2, s20, …) | accuracies de tesis con este orden |
+  | GhostFaceNetV2   | **ALFABÉTICO** (ImageFolder) | ídem |
+
+  Implementado en `CLASES_POR_FAMILIA` (inference.py). **No "uniformar"** a un solo orden: reproduciría el bug que hizo que Mobile diera 1/40 sobre ORL limpio.
 - Tamaños de entrada distintos por familia: MobileFaceNet 112×92 (`IMG_HEIGHT`×`IMG_WIDTH`), Shuffle y Ghost 112×112 (`IMG_SIZE_SHUFFLE` / `IMG_SIZE_GHOST`).
 - Pares red/cabeza por riesgo de equivocarse:
   - CE: `MobileFaceNet`, `ShuffleFaceNet`, `GhostFaceNetV2` (logits directamente).
   - ArcFace / noDFC: `MobileFaceNet2`, `ShuffleFaceNet2_Arface` (sic, typo con una 'c'), `GhostFaceNetV2_ArcFace(embedding_dim=128, use_dfc=...)`. En inferencia los logits salen de `ArcFaceHead(embedding_dim=128, num_classes=40, s=30.0)`.
+
+## Formato de cada `.pth` (estructura real, verificada 2026-11-03)
+
+| familia/tipo            | estado dict top-level                        | backbone                          | centros ArcFace en… |
+|-------------------------|----------------------------------------------|-----------------------------------|---------------------|
+| Mobile/Shuffle ArcFace  | `{model, arcface}`                           | nombres canónicos (`embedding_proj.*`) | `arcface` |
+| Ghost ArcFace           | `{model, head}`                              | nombres formato CE (`embedding.*` + `classifier.*`) → **remapear** `embedding.* → embedding_proj.*` y descartar `classifier.*` | `head` (87.5% si se usara classifier.weight: NO es equivalente) |
+| Ghost noDFC (Exp. 4)    | **plano** ({stem, stage…, embedding.*, classifier.weight 40×128, classifier.bias 40}) | renombrar como arriba | `classifier.weight` — **son centros ArcFace**, no un Linear; el bias es residuo de entrenamiento (92.5% como centros vs 90.0% como Linear+CE en CLAHE x2) |
+| Shuffle SR x4 (adamw)   | plano, formato CE del punto anterior         | renombrar como arriba             | `classifier.weight` |
+
+- Prioridad de extracción de centros en `cargar_modelo`: `arcface` → `head` → `criterion` → `classifier.weight` (fallback con AVISO por consola).
+- Los `.pth` con sufijo `adamw` (`best_shufflefacenet_{clahe_x4, sr_x2, sr_x4}_adamw.pth`) son **experimentos extra con Adam, NO alternativas de los checkpoints principales**: no usarlos como mapping principal. Resultados (medidos 2026-11-03, 40 sujetos): CLAHE x4 Adam 82.50 %, SR x2 Adam 92.50 %, SR x4 Adam 92.50 % (nota_extra en config.json).
+- La clave `SR x2 (CE)` de Mobile apunta a `best_mobilefacenet_experimento2_sr_x2_v2.pth` (decisión del usuario 2026-11-03); ese checkpoint mide **35.00%** en vivo vs 92.50% de tesis (la única divergencia viva; existe `_sr_x2.pth` con 87.50% pero NO se usa).
 
 ## Convención de claves de checkpoint (no obvia)
 
@@ -61,4 +82,6 @@ dataset/
 - `DEVICE = torch.device("cpu")` está hardcodeado en inference.py; no usar CUDA aunque esté disponible.
 - `CHECKPOINTS_BASE` (var. entorno) redirige el directorio de pesos; útil si se mueven los checkpoints.
 - `validation.py` carga un CascadeClassifier de Haar de OpenCV con ojo al primer import — requiere `opencv-python`.
-- El título de la app es "Reconocimiento Facial — Abel Mora"; es un trabajo académico, los nombres de experimentos (Experimento 1–4) y accuracies de `ACCURACY_REFERENCIA` son los reportados en la tesis: no inventar valores.
+- El título de la app es "Reconocimiento Facial — Abel Mora"; es un trabajo académico, los nombres de experimentos (Experimento 1–4) y los accuracies de `ACCURACY_REFERENCIA`/`web/data/config.json` son los de la tesis: no inventar valores.
+- **Fuente de los accuracies de Shuffle (2026-11-03)**: 5 valores fueron corregidos bajo indicación del usuario, porque los **logs de entrenamiento del autor** (que coinciden con la medición en vivo del checkpoint, 40/40 sujetos) difieren de la tabla de la tesis: ORL original (Shuffle) 95.00 (antes 100.00); CLAHE x2 (Shuffle CE) 92.50 (antes 97.50); CLAHE x4 (Shuffle CE) 85.00 (antes 62.50); CLAHE x4 (Shuffle ArcFace) 90.00 (antes 85.00); SR x4 (Shuffle ArcFace) 90.00 (antes 95.00). En config.json están marcados `"verificado": true`. Con esos valores, el modelo **base** de Shuffle sobre cada conjunto coincide **6/6 exacto** con los logs (CLAHE x2 75.00, CLAHE x4 72.50, SR x2 95.00, SR x4 90.00, Lite x2 92.50, Lite x4 90.00).
+- Scripts de verificación (usar la venv): `scripts/validate_accuracy.py` (45 checkpoints × su condición vs ACCURACY_REFERENCIA, ±2.5 pp) y `scripts/export_predictions.py` (genera `web/data/predictions/` + `web/img/`, con `--dry-run`, `--only`, `--copy-images`, `--stats`).

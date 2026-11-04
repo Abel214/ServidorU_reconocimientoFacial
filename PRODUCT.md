@@ -18,7 +18,7 @@ Plataforma duradera decidida por el usuario: **portar la demo a web estática (H
 
 ## Product Purpose
 
-Demo de evaluación de reconocimiento facial: muestra cómo las técnicas de mejora de imagen (CLAHE, Super-Resolución, Lite-ESRGAN) afectan la precisión de 3 redes ligeras (MobileFaceNet, ShuffleFaceNet, GhostFaceNetV2) sobre ORL (AT&T), imágenes en escala de grises. Éxito = que un evaluador pueda seguir el experimento en 5 pasos (conjunto de prueba → sujeto → modelo y experimento → imagen → resultado) y entender qué demuestra cada comparación.
+Demo de evaluación de reconocimiento facial: muestra cómo las técnicas de mejora de imagen (CLAHE, Super-Resolución, Lite-ESRGAN) afectan la precisión de 3 redes ligeras (MobileFaceNet, ShuffleFaceNet, GhostFaceNetV2) sobre ORL (AT&T), imágenes en escala de grises. Éxito = que un evaluador pueda seguir el experimento en 4 pasos (conjunto de prueba → modelo y experimento → sujeto/imagen fusionados → resultado) y entender qué demuestra cada comparación.
 
 ## Positioning
 
@@ -26,8 +26,8 @@ Empareja cada checkpoint entrenado por condición (técnica × escala × pérdid
 
 ## Operating Context
 
-- Entorno: demo académica en CPU; `DEVICE` fijo a CPU en `utils/inference.py`.
-- Datos: `dataset/` con 9 variantes (ORL limpio + Degradación x2/x4 + CLAHE/SR/Lite-ESRGAN ×x2/x4), 40 sujetos s1–s40, Training/Testing.
+- Entorno: demo académica en CPU; `DEVICE` fijo a CPU en `utils/inference.py`. La web estática NO ejecuta modelos: toda predicción se precalcula con `scripts/export_predictions.py` y la web solo lee JSON en `web/data/predictions/`.
+- Datos: `dataset/` con 9 variantes (ORL limpio + Degradación x2/x4 + CLAHE/SR/Lite-ESRGAN ×x2/x4), 40 sujetos s1–s40. La web usa **solo Testing (1 imagen por sujeto, s1–s10 convertidas a PNG en `web/img/`)**; nunca mostrar imágenes de Training.
 - Los checkpoints viven en `models/checkpoints/` y los accuracies reportados en `ACCURACY_REFERENCIA` provienen de los experimentos de la tesis (fuente asociada: proyecto LaTeX en `D:\Memory\Pantilla`).
 - Resultado mostrado por evaluación: Top-1 correcto/incorrecto, confianza %, Top-5, gráfico de barras y tabla de reporte.
 
@@ -36,7 +36,7 @@ Empareja cada checkpoint entrenado por condición (técnica × escala × pérdid
 - 4 experimentos: base ORL sin reentrenar, reentrenado Cross-Entropy, PReLU + ArcFace, y sin DFC (solo GhostFaceNetV2).
 - Restricción duradera: los accuracies de `ACCURACY_REFERENCIA` y los nombres de Experimento 1–4 deben coincidir con lo reportado en la tesis; no inventar valores.
 - Regla confirmada: cuando el conjunto de prueba no coincide con la condición de entrenamiento del modelo, la UI debe indicar "prueba de generalización, no accuracy oficial".
-- Flujo de 5 pasos cerrado (confirmado por el usuario); no añadir pasos.
+- Flujo de 4 pasos cerrado (confirmado por el usuario; "sujeto" e "imagen" se fusionan porque Testing tiene 1 imagen por sujeto); no añadir pasos. La inferencia se precalcula: la web no ejecuta modelos.
 - Preconditions técnicas: clases s1…s40 alfabéticas, tamaños de entrada por familia (112×92 / 112×112) — ver `AGENTS.md`.
 - Tono: académico, claro, sobrio. Prioridad: legibilidad de los datos.
 

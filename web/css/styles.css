@@ -1,0 +1,87 @@
+/* styles.css — mínimo y funcional; el diseño fino se hará después */
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 56em;
+  margin: 0 auto;
+  padding: 0 1em 3em;
+  line-height: 1.45;
+}
+
+h1 { font-size: 1.6em; margin: 1em 0 0.2em; }
+h2 { font-size: 1.1em; margin: 1.4em 0 0.6em; border-bottom: 1px solid #ccc; padding-bottom: 0.2em; }
+section { margin-bottom: 1em; }
+
+label { display: block; font-weight: 600; margin: 0.6em 0 0.2em; }
+select { display: block; min-width: 24em; max-width: 100%; padding: 0.35em; }
+
+.apoyo { color: #555; font-size: 0.92em; }
+
+.aviso {
+  border: 1px solid #b8860b;
+  border-left: 6px solid #b8860b;
+  background: #fff8e6;
+  padding: 0.6em 0.8em;
+  margin: 0.6em 0;
+}
+
+.error {
+  border: 1px solid #a33;
+  border-left: 6px solid #a33;
+  background: #fdeaea;
+  padding: 0.6em 0.8em;
+  margin: 0.6em 0;
+}
+
+.marco-resultado {
+  display: flex;
+  gap: 1.2em;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.marco-resultado > div {
+  flex: 1 1 320px;  /* la columna del texto no debe encoger al contenido */
+  min-width: 0;
+}
+.marco-resultado img {
+  width: 180px;
+  border: 1px solid #999;
+  image-rendering: pixelated; /* las imágenes son pequeñas; se ven nítidas escaladas */
+}
+
+/* Notas informativas (extras Adam, diverencias documentadas) */
+.nota {
+  border-left: 4px solid #777;
+  padding: 0.3em 0.7em;
+  background: #f4f4f4;
+  font-size: 0.92em;
+  margin: 0.5em 0;
+}
+
+/* Correcto/incorrecto: nunca solo por color (llevan símbolo + texto) */
+.ok  { color: #14600f; font-weight: 700; }
+.mal { color: #8b1a1a; font-weight: 700; }
+
+/* Top-5 con barras HTML/CSS */
+.top5 { list-style: none; margin: 0.5em 0; padding: 0; width: 100%; max-width: 34em; }
+.top5 li {
+  display: grid;
+  grid-template-columns: 3.5em 1fr 5em;
+  gap: 0.6em;
+  align-items: center;
+  margin: 0.25em 0;
+}
+.top5-rank { color: #555; font-size: 0.85em; }
+.barra { display: block; background: #e2e2e2; height: 1.1em; position: relative; }
+.barra-relleno { display: block; background: #333; height: 100%; }
+.top5-prob { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Tabla de reporte */
+table.tabla-reporte { border-collapse: collapse; margin: 0.8em 0; max-width: 34em; }
+.tabla-reporte th, .tabla-reporte td {
+  border: 1px solid #bbb;
+  padding: 0.35em 0.7em;
+  text-align: left;
+}
+.tabla-reporte th[scope="row"] { background: #f4f4f4; font-weight: 600; }
+
+footer { border-top: 1px solid #ccc; margin-top: 2em; }

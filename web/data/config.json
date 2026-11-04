@@ -1,0 +1,177 @@
+{
+  "umbral_confianza": 50.0,
+  "max_sujetos": 10,
+  "extensiones_imagen": [".jpg", ".jpeg", ".png", ".pgm", ".bmp"],
+  "aviso_generalizacion": "prueba de generalización, no accuracy oficial",
+  "nota_sin_checkpoint": "sin checkpoint entrenado para esta condición",
+  "tipos_conjunto": [
+    "Original",
+    "Degradada",
+    "Técnica de mejora"
+  ],
+  "datasets": {
+    "Original (ORL limpio)": {
+      "dir": "dataset/ORL_limpio/Testing",
+      "img_dir": "orl_limpio",
+      "condicion": "ORL"
+    },
+    "Degradada — escala x2": {
+      "dir": "dataset/Degradacion/ORL_escala2/Testing",
+      "img_dir": "degradada_x2",
+      "condicion": null
+    },
+    "Degradada — escala x4": {
+      "dir": "dataset/Degradacion/ORL_escala4/Testing",
+      "img_dir": "degradada_x4",
+      "condicion": null
+    },
+    "CLAHE x2": {
+      "dir": "dataset/Tecnica De mejora de imagen/ORL_CLAHE_x2/Testing",
+      "img_dir": "clahe_x2",
+      "condicion": "CLAHE x2"
+    },
+    "CLAHE x4": {
+      "dir": "dataset/Tecnica De mejora de imagen/ORL_CLAHE_x4/Testing",
+      "img_dir": "clahe_x4",
+      "condicion": "CLAHE x4"
+    },
+    "Super Resolution x2": {
+      "dir": "dataset/Tecnica De mejora de imagen/ORL_SuperResolution_x2/Testing",
+      "img_dir": "sr_x2",
+      "condicion": "SR x2"
+    },
+    "Super Resolution x4": {
+      "dir": "dataset/Tecnica De mejora de imagen/ORL_SuperResolution_x4/Testing",
+      "img_dir": "sr_x4",
+      "condicion": "SR x4"
+    },
+    "Lite-ESRGAN x2": {
+      "dir": "dataset/Tecnica De mejora de imagen/ORL_LiteESRGAN_x2/Testing",
+      "img_dir": "le_x2",
+      "condicion": "LE x2"
+    },
+    "Lite-ESRGAN x4": {
+      "dir": "dataset/Tecnica De mejora de imagen/ORL_LiteESRGAN_x4/Testing",
+      "img_dir": "le_x4",
+      "condicion": "LE x4"
+    }
+  },
+  "modelos": {
+    "MobileFaceNet": {
+      "Experimento 1 — Modelo base ORL (sin reentrenar)": {
+        "condicion": "ORL",
+        "todas_9": true,
+        "checkpoint": "ORL original",
+        "accuracy": "100.00%"
+      },
+      "Experimento 2 — Reentrenado (Cross-Entropy)": {
+        "condicion": "segun_conjunto",
+        "todas_9": false,
+        "datasets_habilitados": ["CLAHE x2", "CLAHE x4", "Super Resolution x2", "Super Resolution x4", "Lite-ESRGAN x2", "Lite-ESRGAN x4"],
+        "checkpoints": {
+          "CLAHE x2": { "checkpoint": "CLAHE x2 (CE)", "accuracy": "97.50%" },
+          "CLAHE x4": { "checkpoint": "CLAHE x4 (CE)", "accuracy": "62.50%" },
+          "Super Resolution x2": { "checkpoint": "SR x2 (CE)", "accuracy": "92.50%", "verificado": false, "nota_divergencia": "el checkpoint mapeado (_v2.pth) mide 35.00% en vivo sobre los 40 sujetos de Testing; existe un archivo alternativo (best_mobilefacenet_experimento2_sr_x2.pth) que mide 87.50%. El usuario decidió mantener el mapeo actual (2026-11-03)." },
+          "Super Resolution x4": { "checkpoint": "SR x4 (CE)", "accuracy": "82.50%" },
+          "Lite-ESRGAN x2": { "checkpoint": "LE x2 (CE)", "accuracy": "92.50%" },
+          "Lite-ESRGAN x4": { "checkpoint": "LE x4 (CE)", "accuracy": "90.00%" }
+        }
+      },
+      "Experimento 3 — PReLU + ArcFace": {
+        "condicion": "segun_conjunto",
+        "todas_9": false,
+        "datasets_habilitados": ["CLAHE x2", "CLAHE x4", "Super Resolution x2", "Super Resolution x4", "Lite-ESRGAN x2", "Lite-ESRGAN x4"],
+        "checkpoints": {
+          "CLAHE x2": { "checkpoint": "CLAHE x2 (ArcFace)", "accuracy": "92.50%" },
+          "CLAHE x4": { "checkpoint": "CLAHE x4 (ArcFace)", "accuracy": "85.00%" },
+          "Super Resolution x2": { "checkpoint": "SR x2 (ArcFace)", "accuracy": "95.00%" },
+          "Super Resolution x4": { "checkpoint": "SR x4 (ArcFace)", "accuracy": "95.00%" },
+          "Lite-ESRGAN x2": { "checkpoint": "LE x2 (ArcFace)", "accuracy": "92.50%" },
+          "Lite-ESRGAN x4": { "checkpoint": "LE x4 (ArcFace)", "accuracy": "92.50%" }
+        }
+      }
+    },
+    "ShuffleFaceNet": {
+      "Experimento 1 — Modelo base ORL (sin reentrenar)": {
+        "condicion": "ORL",
+        "todas_9": true,
+        "checkpoint": "ORL original (Shuffle)",
+        "accuracy": "95.00%",
+        "verificado": true
+      },
+      "Experimento 2 — Reentrenado (Cross-Entropy)": {
+        "condicion": "segun_conjunto",
+        "todas_9": false,
+        "datasets_habilitados": ["CLAHE x2", "CLAHE x4", "Super Resolution x2", "Super Resolution x4", "Lite-ESRGAN x2", "Lite-ESRGAN x4"],
+        "checkpoints": {
+          "CLAHE x2": { "checkpoint": "CLAHE x2 (Shuffle CE)", "accuracy": "92.50%", "verificado": true },
+          "CLAHE x4": { "checkpoint": "CLAHE x4 (Shuffle CE)", "accuracy": "85.00%", "verificado": true, "nota_extra": "CLAHE x4 Adam 82.50 %" },
+          "Super Resolution x2": { "checkpoint": "SR x2 (Shuffle CE)", "accuracy": "92.50%", "nota_extra": "SR x2 Adam 92.50 %" },
+          "Super Resolution x4": { "checkpoint": "SR x4 (Shuffle CE)", "accuracy": "82.50%" },
+          "Lite-ESRGAN x2": { "checkpoint": "LE x2 (Shuffle CE)", "accuracy": "92.50%" },
+          "Lite-ESRGAN x4": { "checkpoint": "LE x4 (Shuffle CE)", "accuracy": "92.50%" }
+        }
+      },
+      "Experimento 3 — PReLU + ArcFace": {
+        "condicion": "segun_conjunto",
+        "todas_9": false,
+        "datasets_habilitados": ["CLAHE x2", "CLAHE x4", "Super Resolution x2", "Super Resolution x4", "Lite-ESRGAN x2", "Lite-ESRGAN x4"],
+        "checkpoints": {
+          "CLAHE x2": { "checkpoint": "CLAHE x2 (Shuffle ArcFace)", "accuracy": "92.50%" },
+          "CLAHE x4": { "checkpoint": "CLAHE x4 (Shuffle ArcFace)", "accuracy": "90.00%", "verificado": true },
+          "Super Resolution x2": { "checkpoint": "SR x2 (Shuffle ArcFace)", "accuracy": "95.00%" },
+          "Super Resolution x4": { "checkpoint": "SR x4 (Shuffle ArcFace)", "accuracy": "90.00%", "verificado": true, "nota_extra": "SR x4 Adam 92.50 %" },
+          "Lite-ESRGAN x2": { "checkpoint": "LE x2 (Shuffle ArcFace)", "accuracy": "97.50%" },
+          "Lite-ESRGAN x4": { "checkpoint": "LE x4 (Shuffle ArcFace)", "accuracy": "95.00%" }
+        }
+      }
+    },
+    "GhostFaceNetV2": {
+      "Experimento 1 — Modelo base ORL (sin reentrenar)": {
+        "condicion": "ORL",
+        "todas_9": true,
+        "checkpoint": "ORL original (Ghost)",
+        "accuracy": "95.00%"
+      },
+      "Experimento 2 — Reentrenado (Cross-Entropy)": {
+        "condicion": "segun_conjunto",
+        "todas_9": false,
+        "datasets_habilitados": ["CLAHE x2", "CLAHE x4", "Super Resolution x2", "Super Resolution x4", "Lite-ESRGAN x2", "Lite-ESRGAN x4"],
+        "checkpoints": {
+          "CLAHE x2": { "checkpoint": "CLAHE x2 (Ghost CE)", "accuracy": "95.00%" },
+          "CLAHE x4": { "checkpoint": "CLAHE x4 (Ghost CE)", "accuracy": "85.00%" },
+          "Super Resolution x2": { "checkpoint": "SR x2 (Ghost CE)", "accuracy": "95.00%" },
+          "Super Resolution x4": { "checkpoint": "SR x4 (Ghost CE)", "accuracy": "87.50%" },
+          "Lite-ESRGAN x2": { "checkpoint": "LE x2 (Ghost CE)", "accuracy": "95.00%" },
+          "Lite-ESRGAN x4": { "checkpoint": "LE x4 (Ghost CE)", "accuracy": "95.00%" }
+        }
+      },
+      "Experimento 3 — PReLU + ArcFace": {
+        "condicion": "segun_conjunto",
+        "todas_9": false,
+        "datasets_habilitados": ["CLAHE x2", "CLAHE x4", "Super Resolution x2", "Super Resolution x4", "Lite-ESRGAN x2", "Lite-ESRGAN x4"],
+        "checkpoints": {
+          "CLAHE x2": { "checkpoint": "CLAHE x2 (Ghost ArcFace)", "accuracy": "95.00%" },
+          "CLAHE x4": { "checkpoint": "CLAHE x4 (Ghost ArcFace)", "accuracy": "87.50%" },
+          "Super Resolution x2": { "checkpoint": "SR x2 (Ghost ArcFace)", "accuracy": "95.00%" },
+          "Super Resolution x4": { "checkpoint": "SR x4 (Ghost ArcFace)", "accuracy": "92.50%" },
+          "Lite-ESRGAN x2": { "checkpoint": "LE x2 (Ghost ArcFace)", "accuracy": "97.50%" },
+          "Lite-ESRGAN x4": { "checkpoint": "LE x4 (Ghost ArcFace)", "accuracy": "97.50%" }
+        }
+      },
+      "Experimento 4 — Sin DFC (Cross-Entropy)": {
+        "condicion": "segun_conjunto",
+        "todas_9": false,
+        "datasets_habilitados": ["CLAHE x2", "CLAHE x4", "Super Resolution x2", "Super Resolution x4", "Lite-ESRGAN x2", "Lite-ESRGAN x4"],
+        "checkpoints": {
+          "CLAHE x2": { "checkpoint": "CLAHE x2 (Ghost noDFC)", "accuracy": "92.50%" },
+          "CLAHE x4": { "checkpoint": "CLAHE x4 (Ghost noDFC)", "accuracy": "82.50%" },
+          "Super Resolution x2": { "checkpoint": "SR x2 (Ghost noDFC)", "accuracy": "95.00%" },
+          "Super Resolution x4": { "checkpoint": "SR x4 (Ghost noDFC)", "accuracy": "87.50%" },
+          "Lite-ESRGAN x2": { "checkpoint": "LE x2 (Ghost noDFC)", "accuracy": "95.00%" },
+          "Lite-ESRGAN x4": { "checkpoint": "LE x4 (Ghost noDFC)", "accuracy": "95.00%" }
+        }
+      }
+    }
+  }
+}
