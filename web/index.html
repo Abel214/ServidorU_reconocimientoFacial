@@ -3,60 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>Reconocimiento Facial — Abel Mora</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<header>
-  <h1>Reconocimiento Facial — Abel Mora</h1>
-  <p class="subtitulo">
-    Web estática con inferencia <strong>precalculada</strong>: no se ejecuta ningún modelo en el navegador.
-    Imágenes solo de <code>Testing</code> (una por sujeto).
-  </p>
+<a class="salto-contenido" href="#protocolo">Saltar al protocolo</a>
+
+<header class="masthead">
+  <div class="masthead__texto">
+    <h1>Reconocimiento Facial</h1>
+    <p class="subtitulo">
+      Demo académica de <strong>Abel Mora</strong> sobre ORL (AT&amp;T): inferencia
+      <strong>precalculada</strong> en CPU, sin ejecutar modelos en el navegador.
+      Solo imágenes de <code>Testing</code>, una por sujeto.
+    </p>
+    <p class="masthead__datos">9 conjuntos · 3 redes · 10 sujetos en la demo</p>
+  </div>
+  <svg class="landmarks" viewBox="0 0 88 48" width="88" height="48" aria-hidden="true" focusable="false">
+    <g class="landmarks__lineas">
+      <path d="M30 18 L44 27 L58 18"/>
+      <path d="M44 27 L34 37"/>
+      <path d="M44 27 L54 37"/>
+    </g>
+    <g class="landmarks__puntos">
+      <circle cx="30" cy="18" r="1.6"/>
+      <circle cx="58" cy="18" r="1.6"/>
+      <circle cx="44" cy="27" r="1.6"/>
+      <circle cx="34" cy="37" r="1.6"/>
+      <circle cx="54" cy="37" r="1.6"/>
+    </g>
+  </svg>
 </header>
 
-<main>
-  <!-- Paso 1 -->
-  <section>
-    <h2>Paso 1 · Conjunto de prueba</h2>
-    <label for="sel-conjunto">Conjunto de prueba</label>
-    <select id="sel-conjunto" disabled>
-      <option value="">Cargando configuración…</option>
-    </select>
-  </section>
+<main class="disposicion" id="protocolo">
+  <div class="protocolo">
+    <!-- Paso 1 -->
+    <section class="paso" aria-labelledby="titulo-paso-1">
+      <span class="marca" aria-hidden="true">01</span>
+      <div class="paso__cuerpo">
+        <h2 id="titulo-paso-1"><span class="visualmente-oculto">Paso 1 · </span>Conjunto de prueba</h2>
+        <label class="visualmente-oculto" for="sel-conjunto">Conjunto de prueba</label>
+        <select id="sel-conjunto" disabled>
+          <option value="">Cargando configuración…</option>
+        </select>
+      </div>
+    </section>
 
-  <!-- Paso 2 -->
-  <section>
-    <h2>Paso 2 · Sujeto</h2>
-    <label for="sel-sujeto">Sujeto</label>
-    <select id="sel-sujeto" disabled>
-      <option value="">Elige primero un conjunto</option>
-    </select>
-  </section>
+    <!-- Paso 2 -->
+    <section class="paso" aria-labelledby="titulo-paso-2">
+      <span class="marca" aria-hidden="true">02</span>
+      <div class="paso__cuerpo">
+        <h2 id="titulo-paso-2"><span class="visualmente-oculto">Paso 2 · </span>Sujeto</h2>
+        <label class="visualmente-oculto" for="sel-sujeto">Sujeto</label>
+        <select id="sel-sujeto" disabled>
+          <option value="">Elige primero un conjunto</option>
+        </select>
+      </div>
+    </section>
 
-  <!-- Paso 3 -->
-  <section>
-    <h2>Paso 3 · Modelo y experimento</h2>
-    <label for="sel-modelo">Modelo</label>
-    <select id="sel-modelo" disabled>
-      <option value="">Elige primero un sujeto</option>
-    </select>
+    <!-- Paso 3 -->
+    <section class="paso" aria-labelledby="titulo-paso-3">
+      <span class="marca" aria-hidden="true">03</span>
+      <div class="paso__cuerpo">
+        <h2 id="titulo-paso-3"><span class="visualmente-oculto">Paso 3 · </span>Modelo y experimento</h2>
+        <label for="sel-modelo">Modelo</label>
+        <select id="sel-modelo" disabled>
+          <option value="">Elige primero un sujeto</option>
+        </select>
 
-    <label for="sel-experimento">Experimento</label>
-    <select id="sel-experimento" disabled>
-      <option value="">Elige primero un modelo</option>
-    </select>
-    <p class="apoyo" id="nota-experimento"></p>
-  </section>
+        <label for="sel-experimento">Experimento</label>
+        <select id="sel-experimento" disabled>
+          <option value="">Elige primero un modelo</option>
+        </select>
+        <p class="apoyo" id="nota-experimento" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
 
   <!-- Paso 4 -->
-  <section>
-    <h2>Paso 4 · Resultado</h2>
+  <section class="panel-resultado" aria-labelledby="titulo-paso-4">
+    <div class="panel-resultado__cabecera">
+      <span class="marca" aria-hidden="true">04</span>
+      <h2 id="titulo-paso-4"><span class="visualmente-oculto">Paso 4 · </span>Resultado</h2>
+    </div>
     <p id="estado-carga" role="status"></p>
     <div id="aviso-generalizacion" class="aviso" role="alert" hidden></div>
     <div id="resultado" aria-live="polite">
       <p class="apoyo">Aún no hay resultado: completa los pasos 1–3.</p>
     </div>
+    <p class="nota-metodo">La confianza es la probabilidad del modelo para esta imagen; la precisión reportada es la de la tesis y no se recalcula con estas diez imágenes.</p>
   </section>
 </main>
 

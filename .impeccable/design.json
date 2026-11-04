@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-04T03:18:38.507Z",
+  "title": "Design System: Reconocimiento Facial — Abel Mora",
+  "extensions": {
+    "colorMeta": {
+      "papel": {
+        "role": "neutral",
+        "displayName": "Menta de papel",
+        "canonical": "#EBF7F5",
+        "tonalRamp": [
+          "#080C0B",
+          "#222827",
+          "#3E4746",
+          "#5E6967",
+          "#818C8A",
+          "#A7B0AF",
+          "#CED6D5",
+          "#EAF0EF"
+        ]
+      },
+      "papel-alto": {
+        "role": "neutral",
+        "displayName": "Papel alto",
+        "canonical": "#FBFEFE",
+        "tonalRamp": [
+          "#0A0B0B",
+          "#252727",
+          "#434545",
+          "#646767",
+          "#878A8A",
+          "#ACAEAE",
+          "#D3D4D4",
+          "#EDEFEF"
+        ]
+      },
+      "papel-hundido": {
+        "role": "neutral",
+        "displayName": "Papel hundido",
+        "canonical": "#F4FCFB",
+        "tonalRamp": [
+          "#090C0B",
+          "#232727",
+          "#414646",
+          "#616867",
+          "#848B8A",
+          "#A9AFAF",
+          "#D0D5D5",
+          "#EBEFEF"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta grafito-teal",
+        "canonical": "#172B30",
+        "tonalRamp": [
+          "#050D0F",
+          "#1B292D",
+          "#36494D",
+          "#556A70",
+          "#788E93",
+          "#9EB2B7",
+          "#C8D7DC",
+          "#E5F1F4"
+        ]
+      },
+      "tinta-media": {
+        "role": "neutral",
+        "displayName": "Tinta media",
+        "canonical": "#384B50",
+        "tonalRamp": [
+          "#060D0F",
+          "#1C292C",
+          "#38484D",
+          "#566A6F",
+          "#798D93",
+          "#A0B2B6",
+          "#C9D7DB",
+          "#E6F1F4"
+        ]
+      },
+      "tinta-suave": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "#4D5E63",
+        "tonalRamp": [
+          "#060C0E",
+          "#1E282C",
+          "#39484C",
+          "#58696E",
+          "#7B8D92",
+          "#A1B1B6",
+          "#CAD7DB",
+          "#E7F0F3"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea fina",
+        "canonical": "#C3D3D3",
+        "tonalRamp": [
+          "#070C0C",
+          "#202828",
+          "#3C4848",
+          "#5B6969",
+          "#7E8C8C",
+          "#A4B1B1",
+          "#CCD7D7",
+          "#E8F0F0"
+        ]
+      },
+      "linea-fuerte": {
+        "role": "neutral",
+        "displayName": "Línea fuerte",
+        "canonical": "#8FA6A6",
+        "tonalRamp": [
+          "#050D0D",
+          "#1C2929",
+          "#374949",
+          "#566B6B",
+          "#798E8E",
+          "#9FB2B2",
+          "#C8D8D8",
+          "#E5F1F1"
+        ]
+      },
+      "borde": {
+        "role": "neutral",
+        "displayName": "Borde de control",
+        "canonical": "#6C8687",
+        "tonalRamp": [
+          "#040D0E",
+          "#1A2A2A",
+          "#344A4A",
+          "#536B6C",
+          "#768F90",
+          "#9DB3B4",
+          "#C6D8D9",
+          "#E4F2F2"
+        ]
+      },
+      "pista": {
+        "role": "neutral",
+        "displayName": "Pista de barra",
+        "canonical": "#D3E1E1",
+        "tonalRamp": [
+          "#080C0C",
+          "#202828",
+          "#3D4747",
+          "#5D6969",
+          "#808C8C",
+          "#A5B1B1",
+          "#CDD6D6",
+          "#E9F0F0"
+        ]
+      },
+      "acento": {
+        "role": "primary",
+        "displayName": "Teal de señal",
+        "canonical": "#006762",
+        "tonalRamp": [
+          "#000F0E",
+          "#002E2B",
+          "#02504C",
+          "#1E746F",
+          "#4B9893",
+          "#7BBCB6",
+          "#ADE0DB",
+          "#D1F8F4"
+        ]
+      },
+      "acento-fondo": {
+        "role": "primary",
+        "displayName": "Fondo de acento",
+        "canonical": "#D6F2EF",
+        "tonalRamp": [
+          "#050D0C",
+          "#1A2A28",
+          "#354A48",
+          "#536C69",
+          "#768F8C",
+          "#9DB3B1",
+          "#C7D9D7",
+          "#E4F2F0"
+        ]
+      },
+      "ok": {
+        "role": "secondary",
+        "displayName": "Verde acierto",
+        "canonical": "#085C38",
+        "tonalRamp": [
+          "#001005",
+          "#002F1A",
+          "#0E5233",
+          "#2E7651",
+          "#569A74",
+          "#83BE9B",
+          "#B3E1C5",
+          "#D5F9E2"
+        ]
+      },
+      "ok-fondo": {
+        "role": "secondary",
+        "displayName": "Fondo acierto",
+        "canonical": "#E1F6E9",
+        "tonalRamp": [
+          "#060D09",
+          "#1E2A23",
+          "#3A4940",
+          "#596B60",
+          "#7C8E83",
+          "#A2B3A8",
+          "#CBD8D0",
+          "#E7F2EB"
+        ]
+      },
+      "mal": {
+        "role": "secondary",
+        "displayName": "Granate fallo",
+        "canonical": "#95272E",
+        "tonalRamp": [
+          "#200001",
+          "#4E030D",
+          "#7B1D23",
+          "#A93C3F",
+          "#D06262",
+          "#F18E8B",
+          "#FDC4C1",
+          "#FEE9E7"
+        ]
+      },
+      "mal-fondo": {
+        "role": "secondary",
+        "displayName": "Fondo fallo",
+        "canonical": "#FFEAE9",
+        "tonalRamp": [
+          "#100909",
+          "#2E2323",
+          "#504140",
+          "#736160",
+          "#968483",
+          "#BAA9A9",
+          "#DED1D0",
+          "#F6ECEB"
+        ]
+      },
+      "aviso": {
+        "role": "secondary",
+        "displayName": "Cítrico de aviso",
+        "canonical": "#4C520A",
+        "tonalRamp": [
+          "#0B0D00",
+          "#262900",
+          "#444A0E",
+          "#656C2B",
+          "#888F51",
+          "#ACB47D",
+          "#D3D9AE",
+          "#EDF3D1"
+        ]
+      },
+      "aviso-fondo": {
+        "role": "secondary",
+        "displayName": "Fondo de aviso",
+        "canonical": "#F4F9D7",
+        "tonalRamp": [
+          "#0B0C03",
+          "#262816",
+          "#44482F",
+          "#65694C",
+          "#888C6F",
+          "#ADB196",
+          "#D3D7C1",
+          "#EEF0E0"
+        ]
+      },
+      "aviso-borde": {
+        "role": "secondary",
+        "displayName": "Borde de aviso",
+        "canonical": "#848E2D",
+        "tonalRamp": [
+          "#0B0D00",
+          "#262A00",
+          "#444A00",
+          "#656D0C",
+          "#879136",
+          "#ACB66A",
+          "#D2DBA0",
+          "#EDF4C6"
+        ]
+      },
+      "pend": {
+        "role": "secondary",
+        "displayName": "Índigo documentado",
+        "canonical": "#354B7E",
+        "tonalRamp": [
+          "#040A1E",
+          "#172546",
+          "#30436F",
+          "#4D6599",
+          "#7088BE",
+          "#97AEDE",
+          "#C2D4FC",
+          "#E7EFFE"
+        ]
+      },
+      "baja": {
+        "role": "secondary",
+        "displayName": "Naranja incertidumbre",
+        "canonical": "#904100",
+        "tonalRamp": [
+          "#1A0400",
+          "#401A01",
+          "#6F3000",
+          "#9C4D16",
+          "#C27141",
+          "#E39A71",
+          "#FEC6A8",
+          "#FFEADE"
+        ]
+      },
+      "deshab": {
+        "role": "neutral",
+        "displayName": "Gris sin checkpoint",
+        "canonical": "#626B6E",
+        "tonalRamp": [
+          "#080C0D",
+          "#222729",
+          "#3F4649",
+          "#5F686B",
+          "#828B8E",
+          "#A7B0B2",
+          "#CFD5D8",
+          "#EAEFF1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título de la página, una sola vez."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Subtítulo y texto de interfaz; medida máxima 62ch."
+      },
+      "body-tight": {
+        "displayName": "Body tight",
+        "purpose": "Celdas de la tabla de reporte."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Apoyo, avisos, notas y error."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas de campo y títulos de paso en mayúsculas."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Metadatos del masthead y nota de método."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Marcas de paso y etiquetas de la ficha."
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "Veredicto y precisión reportada."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Solo el nombre del checkpoint."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "entrada-ficha",
+        "value": "220ms cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Entrada de la ficha y la tabla; se desactiva con prefers-reduced-motion."
+      },
+      {
+        "name": "cargando",
+        "value": "1.2s linear infinite",
+        "purpose": "Barra indeterminada bajo el estado de carga."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "una-columna",
+        "value": "960px"
+      },
+      {
+        "name": "movil",
+        "value": "640px"
+      },
+      {
+        "name": "movil-estrecho",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Select de campo",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Control del protocolo: rectángulo sin radio, fondo hundido y flecha dibujada con gradientes.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-select\">Conjunto de prueba</label><select class=\"ds-select\" id=\"ds-select\"><option>Original (ORL limpio)</option><option>CLAHE x2</option></select></div>",
+      "css": ".ds-field { display: grid; gap: 0.35rem; font-family: system-ui, \"Segoe UI\", Roboto, \"Noto Sans\", sans-serif; } .ds-label { color: var(--tinta, #172B30); font-size: 0.8125rem; font-weight: 600; } .ds-select { width: 100%; min-height: 2.75rem; padding: 0.55rem 2.4rem 0.55rem 0.75rem; border: 1px solid var(--borde, #6C8687); border-radius: 0; background-color: var(--papel-hundido, #F4FCFB); background-image: linear-gradient(45deg, transparent 50%, var(--tinta-suave, #4D5E63) 50%), linear-gradient(135deg, var(--tinta-suave, #4D5E63) 50%, transparent 50%); background-position: calc(100% - 1.05rem) calc(50% - 0.1rem), calc(100% - 0.7rem) calc(50% - 0.1rem); background-size: 0.35rem 0.35rem; background-repeat: no-repeat; color: var(--tinta, #172B30); font: inherit; font-size: 1rem; appearance: none; } .ds-select:hover { border-color: var(--tinta-suave, #4D5E63); } .ds-select:focus-visible { outline: 2px solid var(--acento, #006762); outline-offset: 2px; }"
+    },
+    {
+      "name": "Panel de resultado",
+      "kind": "card",
+      "refersTo": "panel-resultado",
+      "description": "Contenedor único de la ficha, sin radio ni sombra; la profundidad es tonal.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-head\"><span class=\"ds-marca\">04</span><h2 class=\"ds-h2\">Resultado</h2></div><p class=\"ds-apoyo\">Aún no hay resultado: completa los pasos 1–3.</p></section>",
+      "css": ".ds-panel { padding: 1.75rem; border: 1px solid var(--linea, #C3D3D3); background: var(--papel-alto, #FBFEFE); color: var(--tinta, #172B30); font-family: system-ui, \"Segoe UI\", Roboto, \"Noto Sans\", sans-serif; } .ds-panel-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1rem; } .ds-h2 { margin: 0; color: var(--tinta, #172B30); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; } .ds-apoyo { margin: 0; padding: 2.75rem 1rem; border: 1px dashed var(--linea, #C3D3D3); color: var(--tinta-suave, #4D5E63); font-size: 0.875rem; text-align: center; }"
+    },
+    {
+      "name": "Marca de paso",
+      "kind": "custom",
+      "refersTo": "marca",
+      "description": "Cuadrado de 1,75rem que numera los pasos del protocolo sobre el rail vertical.",
+      "html": "<span class=\"ds-marca\">01</span>",
+      "css": ".ds-marca { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--linea, #C3D3D3); background: var(--papel, #EBF7F5); color: var(--tinta-suave, #4D5E63); font-family: system-ui, \"Segoe UI\", Roboto, \"Noto Sans\", sans-serif; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; }"
+    },
+    {
+      "name": "Foto con esquinas de detección",
+      "kind": "custom",
+      "refersTo": "marco-resultado",
+      "description": "Espécimen de Testing rodeado por cuatro esquinas de caja de detección dibujadas con gradientes lineales.",
+      "html": "<div class=\"ds-marco\"><div class=\"ds-foto\"></div></div>",
+      "css": ".ds-marco { position: relative; width: 10.5rem; } .ds-foto { aspect-ratio: 92 / 112; border: 1px solid var(--borde, #6C8687); background: repeating-linear-gradient(135deg, var(--papel-hundido, #F4FCFB) 0 8px, var(--papel, #EBF7F5) 8px 16px); } .ds-marco::after { content: \"\"; position: absolute; inset: 0; pointer-events: none; opacity: 0.7; background: linear-gradient(var(--acento, #006762), var(--acento, #006762)) 0 0 / 0.85rem 1px no-repeat, linear-gradient(var(--acento, #006762), var(--acento, #006762)) 0 0 / 1px 0.85rem no-repeat, linear-gradient(var(--acento, #006762), var(--acento, #006762)) 100% 0 / 0.85rem 1px no-repeat, linear-gradient(var(--acento, #006762), var(--acento, #006762)) 100% 0 / 1px 0.85rem no-repeat, linear-gradient(var(--acento, #006762), var(--acento, #006762)) 0 100% / 0.85rem 1px no-repeat, linear-gradient(var(--acento, #006762), var(--acento, #006762)) 0 100% / 1px 0.85rem no-repeat, linear-gradient(var(--acento, #006762), var(--acento, #006762)) 100% 100% / 0.85rem 1px no-repeat, linear-gradient(var(--acento, #006762), var(--acento, #006762)) 100% 100% / 1px 0.85rem no-repeat; }"
+    },
+    {
+      "name": "Top-5 con barras",
+      "kind": "custom",
+      "refersTo": "top5",
+      "description": "Distribución de probabilidad: lista numerada con barra sobre pista y relleno de acento.",
+      "html": "<ol class=\"ds-top5\"><li><span class=\"ds-rank\">1</span><span class=\"ds-sujeto\">s1</span><span class=\"ds-barra\"><span class=\"ds-relleno\" style=\"width:78%\"></span></span><span class=\"ds-prob\">78.54 %</span></li><li><span class=\"ds-rank\">2</span><span class=\"ds-sujeto\">s25</span><span class=\"ds-barra\"><span class=\"ds-relleno\" style=\"width:7%\"></span></span><span class=\"ds-prob\">7.14 %</span></li></ol>",
+      "css": ".ds-top5 { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; font-family: system-ui, \"Segoe UI\", Roboto, \"Noto Sans\", sans-serif; font-variant-numeric: tabular-nums; } .ds-top5 li { display: grid; grid-template-columns: 1.25rem 2.25rem minmax(0, 1fr) 5.25rem; gap: 0.6rem; align-items: center; } .ds-rank { color: var(--tinta-suave, #4D5E63); font-size: 0.75rem; } .ds-sujeto { color: var(--tinta, #172B30); font-size: 0.875rem; font-weight: 600; } .ds-top5 li:first-child .ds-sujeto { font-weight: 700; } .ds-barra { display: block; height: 0.4rem; background: var(--pista, #D3E1E1); } .ds-relleno { display: block; height: 100%; min-width: 2px; background: var(--acento, #006762); } .ds-prob { color: var(--tinta-media, #384B50); font-size: 0.8125rem; text-align: right; }"
+    },
+    {
+      "name": "Aviso de generalización",
+      "kind": "custom",
+      "refersTo": "aviso",
+      "description": "Campo cítrico con triángulo dibujado en CSS; califica el resultado antes de las cifras.",
+      "html": "<div class=\"ds-aviso\">Aviso: prueba de generalización, no accuracy oficial.</div>",
+      "css": ".ds-aviso { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.8rem 0.9rem; border: 1px solid var(--aviso-borde, #848E2D); background: var(--aviso-fondo, #F4F9D7); color: var(--aviso, #4C520A); font-family: system-ui, \"Segoe UI\", Roboto, \"Noto Sans\", sans-serif; font-size: 0.875rem; line-height: 1.45; overflow-wrap: anywhere; } .ds-aviso::before { content: \"\"; flex: none; width: 0; height: 0; margin-top: 0.2rem; border-right: 0.35rem solid transparent; border-bottom: 0.6rem solid currentColor; border-left: 0.35rem solid transparent; }"
+    },
+    {
+      "name": "Ficha de reporte",
+      "kind": "custom",
+      "refersTo": "tabla-reporte",
+      "description": "Tabla de cinco filas; el veredicto y la precisión reportada llevan el peso visual.",
+      "html": "<table class=\"ds-tabla\"><tr><th>SUJETO REAL</th><td>s1</td></tr><tr class=\"ds-fila-ok\"><th>PREDICCIÓN TOP-1</th><td><span class=\"ds-ok\">✓ correcto — modelo dijo s1</span></td></tr><tr><th>CONFIANZA</th><td>78.54 %</td></tr><tr class=\"ds-fila-precision\"><th>PRECISIÓN REPORTADA</th><td>97.50 %</td></tr><tr><th>CHECKPOINT</th><td class=\"ds-checkpoint\">CLAHE x2 (CE)</td></tr></table>",
+      "css": ".ds-tabla { width: 100%; border-collapse: collapse; font-family: system-ui, \"Segoe UI\", Roboto, \"Noto Sans\", sans-serif; font-variant-numeric: tabular-nums; } .ds-tabla th, .ds-tabla td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--linea, #C3D3D3); text-align: left; vertical-align: baseline; } .ds-tabla th { width: 42%; color: var(--tinta-suave, #4D5E63); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; } .ds-tabla td { color: var(--tinta, #172B30); font-size: 0.9375rem; } .ds-fila-ok { background: var(--ok-fondo, #E1F6E9); } .ds-fila-ok td { font-size: 1.0625rem; font-weight: 600; } .ds-ok { color: var(--ok, #085C38); font-weight: 700; } .ds-fila-precision { background: var(--acento-fondo, #D6F2EF); } .ds-fila-precision th, .ds-fila-precision td { border-top: 2px solid var(--acento, #006762); } .ds-fila-precision td { font-size: 1.0625rem; font-weight: 600; } .ds-checkpoint { color: var(--tinta-media, #384B50); font-family: ui-monospace, \"Cascadia Mono\", Consolas, monospace; font-size: 0.8125rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ficha de laboratorio",
+    "overview": "Una hoja de identificación biométrica de laboratorio, impresa en papel frío menta, con tinta grafito y el lenguaje visual de una caja de detección facial —esquinas y puntos de landmarks— aplicado únicamente al espécimen (la foto). Los datos mandan: el motivo nunca toca la tabla de resultados.\n\nEl sistema es académico y sobrio, pero amable: aire generoso, reglas de un píxel, cifras tabulares y un único acento teal reservado para la señal. No hay sombras, ni degradados, ni tarjetas anidadas, ni modo oscuro. La profundidad se expresa por capas tonales de papel, no por elevación.",
+    "keyCharacteristics": [
+      "Paleta pastel luminosa de base menta fría; superficies casi blancas.",
+      "Tinta profunda nunca negra; contraste mínimo 4,5:1 en todo texto.",
+      "Un solo acento teal para foco, barras y marcas de paso.",
+      "Motivos de reconocimiento facial solo en CSS/SVG: esquinas de detección y landmarks.",
+      "Estados siempre redundantes: símbolo + texto + color."
+    ],
+    "rules": [
+      {
+        "name": "La regla del espécimen",
+        "body": "Las esquinas de detección y los landmarks solo rodean la foto de Testing; nunca la tabla, los controles ni el texto.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del acento único",
+        "body": "El teal aparece en foco, barras y marcas de paso; ningún otro elemento decorativo lo usa.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del contraste",
+        "body": "Todo texto supera 4,5:1 sobre su fondo real, incluidos los estados teñidos.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de las cifras tabulares",
+        "body": "Todo número usa font-variant-numeric: tabular-nums; las columnas de probabilidad se alinean a la derecha.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla de tres pesos",
+        "body": "Solo 400, 600 y 700 (700 exclusivo del veredicto).",
+        "section": "typography"
+      },
+      {
+        "name": "La regla plana",
+        "body": "Ningún elemento lleva box-shadow, desenfoque ni degradado decorativo; el estado se comunica con color de fondo y reglas.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do mantener el contraste de texto ≥4,5:1 sobre el fondo real, incluidos estados teñidos.",
+      "Do acompañar cada estado con símbolo + texto, nunca solo color.",
+      "Do reservar el teal para foco, barras y marcas de paso.",
+      "Do usar cifras tabulares y alineación a la derecha en probabilidades.",
+      "Do mantener las esquinas de detección y los landmarks solo alrededor de la foto.",
+      "Do conservar [hidden] { display: none !important; } para que app.js siga controlando el aviso."
+    ],
+    "donts": [
+      "Don't añadir sombras, degradados decorativos, desenfoque ni glassmorphism.",
+      "Don't usar fondos oscuros ni modo oscuro.",
+      "Don't usar negro puro (#000) como texto principal.",
+      "Don't redondear esquinas ni usar chips-píldora.",
+      "Don't poner iconos o símbolos como hijos de #resultado, #aviso-generalizacion, #estado-carga o #nota-experimento: esos nodos reciben textContent o replaceChildren. Los símbolos van en pseudo-elementos.",
+      "Don't mover el motivo de reconocimiento facial a la tabla o a los controles."
+    ]
+  }
+}
