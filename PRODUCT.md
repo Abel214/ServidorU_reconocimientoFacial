@@ -38,7 +38,17 @@ Empareja cada checkpoint entrenado por condición (técnica × escala × pérdid
 - Regla confirmada: cuando el conjunto de prueba no coincide con la condición de entrenamiento del modelo, la UI debe indicar "prueba de generalización, no accuracy oficial".
 - Flujo de 4 pasos cerrado (confirmado por el usuario; "sujeto" e "imagen" se fusionan porque Testing tiene 1 imagen por sujeto); no añadir pasos. La inferencia se precalcula: la web no ejecuta modelos.
 - Preconditions técnicas: clases s1…s40 alfabéticas, tamaños de entrada por familia (112×92 / 112×112) — ver `AGENTS.md`.
-- Tono: académico, claro, sobrio. Prioridad: legibilidad de los datos.
+- Tono: académico, claro, sobrio y amable (ver Brand Commitments). Prioridad: legibilidad de los datos.
+
+## Brand Commitments
+
+Dirección visual fijada por el usuario para la fase de diseño de `web/` (vinculante):
+
+- **Temática**: reconocimiento facial, tratado de forma sutil; el motivo nunca compite con los datos.
+- **Paleta**: pastel luminosa. Sin fondos oscuros y sin modo oscuro.
+- **Texto principal**: tono profundo, nunca negro puro; contraste mínimo **4,5:1** sobre cualquier fondo.
+- **Tono**: académico y sobrio, pero amable.
+- **Motivos permitidos**: esquinas de caja de detección alrededor de la foto; puntos o líneas finas tipo *landmarks* como acento. Solo con CSS o SVG inline. Nada que compita con los datos.
 
 ## Evidence on Hand
 
@@ -55,7 +65,7 @@ Empareja cada checkpoint entrenado por condición (técnica × escala × pérdid
 
 ## Accessibility & Inclusion
 
-Sin requisito específico confirmado más allá de legibilidad de datos y responsive.
+Sin requisito específico confirmado más allá de legibilidad de datos y responsive. Requisito de la dirección visual: el texto principal mantiene un contraste mínimo de **4,5:1** sobre cualquier fondo.
 
 ## Open Decisions
 
