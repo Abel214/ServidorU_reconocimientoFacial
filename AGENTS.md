@@ -1,6 +1,6 @@
 # AGENTS.md — Proyecto U
 
-App Streamlit para evaluar reconocimiento facial (MobileFaceNet / ShuffleFaceNet / GhostFaceNetV2) sobre el dataset ORL (AT&T) en distintas condiciones de imagen. Todo en CPU. Comentarios, UI y mensajes de error en **español** — mantener al editar.
+Proyecto de evaluación de reconocimiento facial (MobileFaceNet / ShuffleFaceNet / GhostFaceNetV2) sobre el dataset ORL (AT&T) en distintas condiciones de imagen. **La app Streamlit (`app.py`) es LEGADO; el entregable final es la web estática en `web/`** (HTML/CSS/JS vanilla + JSON precalculado; ver sección "Web estática" al final). Todo en CPU. Comentarios, UI y mensajes de error en **español** — mantener al editar.
 
 ## Comandos
 
@@ -85,3 +85,43 @@ dataset/
 - El título de la app es "Reconocimiento Facial — Abel Mora"; es un trabajo académico, los nombres de experimentos (Experimento 1–4) y los accuracies de `ACCURACY_REFERENCIA`/`web/data/config.json` son los de la tesis: no inventar valores.
 - **Fuente de los accuracies de Shuffle (2026-11-03)**: 5 valores fueron corregidos bajo indicación del usuario, porque los **logs de entrenamiento del autor** (que coinciden con la medición en vivo del checkpoint, 40/40 sujetos) difieren de la tabla de la tesis: ORL original (Shuffle) 95.00 (antes 100.00); CLAHE x2 (Shuffle CE) 92.50 (antes 97.50); CLAHE x4 (Shuffle CE) 85.00 (antes 62.50); CLAHE x4 (Shuffle ArcFace) 90.00 (antes 85.00); SR x4 (Shuffle ArcFace) 90.00 (antes 95.00). En config.json están marcados `"verificado": true`. Con esos valores, el modelo **base** de Shuffle sobre cada conjunto coincide **6/6 exacto** con los logs (CLAHE x2 75.00, CLAHE x4 72.50, SR x2 95.00, SR x4 90.00, Lite x2 92.50, Lite x4 90.00).
 - Scripts de verificación (usar la venv): `scripts/validate_accuracy.py` (45 checkpoints × su condición vs ACCURACY_REFERENCIA, ±2.5 pp) y `scripts/export_predictions.py` (genera `web/data/predictions/` + `web/img/`, con `--dry-run`, `--only`, `--copy-images`, `--stats`).
+
+## Web estática
+
+- `app.py` es **LEGADO**; el entregable es `web/` (HTML/CSS/JS vanilla + JSON), pensada para servirse de un servidor Linux simple (rutas 100% relativas). La web **no ejecuta modelos**: solo lee predicciones precalculadas con `scripts/export_predictions.py` (fuente: `utils/inference.py`, generado a partir de `web/data/config.json`).
+- Estructura real de `web/` (verificada en disco, 2026-11-03):
+  ```
+  web/
+    index.html           (flujo de 4 pasos, aria-live, labels)
+    css/styles.css       (mínimo a PROPÓSITO; el diseño fino va aparte)
+    js/app.js            (lógica: config + carga perezosa + reglas de negocio)
+    data/config.json     (catálogo de datasets/modelos/experimentos/accuracies)
+    data/predictions/    (45 JSON con top1/conf/top5 por imagen, 690 predicciones)
+    img/                 (90 PNG Testing: 9 conjuntos × 10 sujetos × 1 imagen)
+  ```
+- Reglas de negocio vigentes (implementadas en `js/app.js`; no romperlas al diseñar):
+  1. Flujo de 4 pasos: conjunto → sujeto (s1–s10) → modelo y experimento → resultado; la imagen de Testing se toma automáticamente del JSON.
+  2. La precisión mostrada es SIEMPRE la de `ACCURACY_REFERENCIA` (queda fijada en config.json y viaja dentro de cada JSON de predicciones), etiquetada "precisión reportada"; nunca se recalcula con las 10 imágenes.
+  3. Aviso "prueba de generalización, no accuracy oficial" con la regla única `dataset.condicion !== checkpoint.condicion` (los conjuntos Degradada tienen `condicion: null` → siempre avisan).
+  4. Las 21 combinaciones sin checkpoint van deshabilitadas con la nota "sin checkpoint entrenado para esta condición"; NUNCA sustituir por el "checkpoint más cercano".
+  5. `verificado: false` en config.json (SR x2 (CE) de Mobile) se muestra con su `nota_divergencia`.
+  6. Confianza < `umbral_confianza` (50 %): "predicción poco fiable".
+  7. `nota_extra` (experimentos Adam de Shuffle) solo como nota informativa; no se usan como checkpoints.
+  8. Accesibilidad: `<label>` en cada select, resultados en región `aria-live`, correcto/incorrecto con símbolo + texto (no solo color).
+  9. Únicamente imágenes de Testing (una por sujeto); nunca Training.
+  10. Rutas relativas e IDs en minúsculas-sin-espacios (slugs); JSON en UTF-8.
+- Para añadir un modelo/experimento: además de los **tres sitios** de arriba (`EXPERIMENTOS_POR_MODELO` en app.py + `CHECKPOINTS` y los tres dicts `*_POR_CONDICION` en inference.py), actualizar `web/data/config.json` y **re-exportar** (`scripts/export_predictions.py --copy-images` y luego `--stats`, en llamadas separadas: `--stats` corta sin exportar).
+
+## Estado y pendientes
+
+- 45 checkpoints auditados con `validate_accuracy.py`: **44 coinciden** con la referencia (±2.5 pp).
+- PENDIENTE: MobileFaceNet `SR x2 (CE)` usa `best_mobilefacenet_experimento2_sr_x2_v2.pth` (es el checkpoint del fine-tuning correcto para la tesis) y mide **35 %** vs 92.5 % reportado; causa sin resolver. Mantener `"verificado": false` en config.json (la web lo muestra con su nota de divergencia); NO cambiar el mapeo al `_sr_x2.pth` (v1) — decisión del usuario 2026-11-03.
+- UI de la web: lógica terminada y probada en navegador (flujos correcto, incorrecto, generalización, deshabilitados, notas); CSS mínimo a propósito, pendiente de la fase de diseño.
+
+## Fase de diseño (Impeccable)
+
+- El diseño se hace con comandos de Impeccable (ver PRODUCT.md).
+- Se puede cambiar: HTML estructural (`web/index.html`), `web/css/styles.css`, textos de interfaz.
+- NO tocar: `web/js/app.js`, `web/data/config.json`, JSON de predicciones, `utils/`, `models/` ni las reglas de negocio anteriores.
+- Tras cada cambio de diseño: `python -m http.server 8000 --directory web` y probar: caso correcto, incorrecto, aviso de generalización, combinación deshabilitada y confianza baja.
+- Al terminar: `npx impeccable detect web/`.
