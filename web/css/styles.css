@@ -692,6 +692,16 @@ footer em { color: var(--tinta-media); }
   line-height: 1.65;
 }
 
+/* Texto justificado con partido de palabras en español (párrafos largos de la guía). */
+.guia-prosa,
+.glosario-contexto,
+details.term .guia-entry p,
+.paso-guia__cuerpo p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
 /* Glosario */
 .glosario-categoria { margin: 0 0 1.4rem; }
 .glosario-categoria h3 {
@@ -699,7 +709,7 @@ footer em { color: var(--tinta-media); }
   padding-bottom: 0.3rem;
   border-bottom: 1px solid var(--linea);
   color: var(--tinta-media);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -890,7 +900,7 @@ details.term .guia-entry img {
 .paso-guia h3 {
   margin: 0.1rem 0 0.6rem;
   color: var(--tinta);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -951,7 +961,7 @@ details.term .guia-entry img {
   .enlace-guia__texto { font-size: 0.75rem; }
   .guia-cuadricula { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guia-tarjeta { padding: 0.45rem 0.35rem; }
-  .guia-tarjeta__etiqueta { font-size: 0.6875rem; }
+  .guia-tarjeta__etiqueta { font-size: 0.75rem; }
   .guia-nav { align-items: center; }
   #guia-estado { width: 100%; margin: 0; }
 }
