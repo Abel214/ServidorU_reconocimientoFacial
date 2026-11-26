@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Reconocimiento Facial — Abel Mora</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="salto-contenido" href="#protocolo">Saltar al protocolo</a>
+
+<header class="masthead">
+  <div class="masthead__texto">
+    <h1>Reconocimiento Facial</h1>
+    <p class="subtitulo">
+      Demostración del proyecto Técnicas de mejora de imagen en algoritmos de reconocimiento facial.
+    </p>
+    <p class="masthead__datos">9 conjuntos · 3 redes · 10 sujetos en la demo</p>
+  </div>
+  <a class="enlace-guia" href="guia.html">
+    <svg class="enlace-guia__icono" viewBox="0 0 48 54" width="46" height="52" aria-hidden="true" focusable="false">
+      <g class="landmarks__lineas" stroke-width="1.1">
+        <path d="M24 9 C32 9 37 15 37 24 C37 34 31 45 24 45 C17 45 11 34 11 24 C11 15 16 9 24 9 Z"/>
+        <path d="M18 35 Q24 39.5 30 35"/>
+      </g>
+      <g class="landmarks__puntos">
+        <circle cx="18" cy="25" r="1.7"/>
+        <circle cx="30" cy="25" r="1.7"/>
+        <circle cx="24" cy="16.5" r="1.7"/>
+        <circle cx="15.5" cy="30" r="1.7"/>
+        <circle cx="32.5" cy="30" r="1.7"/>
+      </g>
+    </svg>
+    <span class="enlace-guia__texto">¿Cómo funciona?</span>
+  </a>
+</header>
+
+<main class="disposicion" id="protocolo">
+  <div class="protocolo">
+    <!-- Paso 1 -->
+    <section class="paso" aria-labelledby="titulo-paso-1">
+      <span class="marca" aria-hidden="true">01</span>
+      <div class="paso__cuerpo">
+        <h2 id="titulo-paso-1"><span class="visualmente-oculto">Paso 1 · </span>Conjunto de prueba</h2>
+        <label class="visualmente-oculto" for="sel-conjunto">Conjunto de prueba</label>
+        <select id="sel-conjunto" disabled>
+          <option value="">Cargando configuración…</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Paso 2 -->
+    <section class="paso" aria-labelledby="titulo-paso-2">
+      <span class="marca" aria-hidden="true">02</span>
+      <div class="paso__cuerpo">
+        <h2 id="titulo-paso-2"><span class="visualmente-oculto">Paso 2 · </span>Sujeto</h2>
+        <label class="visualmente-oculto" for="sel-sujeto">Sujeto</label>
+        <select id="sel-sujeto" disabled>
+          <option value="">Elige primero un conjunto</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Paso 3 -->
+    <section class="paso" aria-labelledby="titulo-paso-3">
+      <span class="marca" aria-hidden="true">03</span>
+      <div class="paso__cuerpo">
+        <h2 id="titulo-paso-3"><span class="visualmente-oculto">Paso 3 · </span>Modelo y experimento</h2>
+        <label for="sel-modelo">Modelo</label>
+        <select id="sel-modelo" disabled>
+          <option value="">Elige primero un sujeto</option>
+        </select>
+
+        <label for="sel-experimento">Experimento</label>
+        <select id="sel-experimento" disabled>
+          <option value="">Elige primero un modelo</option>
+        </select>
+        <p class="apoyo" id="nota-experimento" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Paso 4 -->
+  <section class="panel-resultado" aria-labelledby="titulo-paso-4">
+    <div class="panel-resultado__cabecera">
+      <span class="marca" aria-hidden="true">04</span>
+      <h2 id="titulo-paso-4"><span class="visualmente-oculto">Paso 4 · </span>Resultado</h2>
+    </div>
+    <p id="estado-carga" role="status"></p>
+    <div id="aviso-generalizacion" class="aviso" role="alert" hidden></div>
+    <div id="resultado" aria-live="polite">
+      <p class="apoyo">Aún no hay resultado: completa los pasos 1–3.</p>
+    </div>
+    <p class="nota-metodo">
+      Si se desea verificar los resultados, en el repositorio de FigShare se encuentran las imágenes en alta resolución de cada modelo:
+      MobileFaceNet (<a href="https://doi.org/10.6084/m9.figshare.34857237" target="_blank" rel="noopener noreferrer">https://doi.org/10.6084/m9.figshare.34857237</a>),
+      ShuffleFaceNet (<a href="https://doi.org/10.6084/m9.figshare.34863435" target="_blank" rel="noopener noreferrer">https://doi.org/10.6084/m9.figshare.34863435</a>) y
+      GhostFaceNetV2 (<a href="https://doi.org/10.6084/m9.figshare.34863561" target="_blank" rel="noopener noreferrer">https://doi.org/10.6084/m9.figshare.34863561</a>).
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p class="apoyo">Las predicciones provienen de datos precalculados. Para la trazabilidad de los resultados puede consultarse el repositorio:
+  <a href="https://github.com/Abel214/Tecnicas_de_mejora_de_imagen_low_resolution" target="_blank" rel="noopener noreferrer">https://github.com/Abel214/Tecnicas_de_mejora_de_imagen_low_resolution</a></p>
+</footer>
+
+<noscript><p>Esta página necesita JavaScript para leer los datos precalculados.</p></noscript>
+<script src="js/app.js"></script>
+</body>
+</html>
