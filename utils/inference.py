@@ -42,28 +42,39 @@ DIR_SHUFFLE = BASE_DIR / "Pesos ShuffleFaceNet"
 DIR_GHOST   = BASE_DIR / "Pesos GhostFacenetV2"
 
 # ------------------------------------------------------------------
-# Clases (igual que antes)
+# Clases (índice → sujeto) — el ORDEN depende de la familia
 # ------------------------------------------------------------------
-def _obtener_clases_alfabeticas():
-    # ImageFolder ordena las carpetas alfabéticamente. 
-    # Usamos esto para replicar exactamente lo que vio el modelo al entrenar.
-    clases = [f"s{i}" for i in range(1, NUM_CLASSES + 1)]
-    return sorted(clases)
+# IMPORTANTE: las tres familias NO comparten el mismo orden de clases:
+#   - MobileFaceNet  → orden NUMÉRICO (s1, s2, …, s40). Verificado: con
+#     este orden reproduce exactamente los accuracies de la tesis
+#     (100% ORL limpio, 97.5% CLAHE x2 CE, 92.5% CLAHE x2 ArcFace).
+#     Con el orden alfabético daba 1/40: era un bug silenciado por
+#     load_state_dict(strict=False).
+#   - ShuffleFaceNet / GhostFaceNetV2 → orden ALFABÉTICO de ImageFolder
+#     (s1, s10, s11, …, s2, s20, …). Verificado con 60–90% de acierto.
+# Documentado también en AGENTS.md. No "uniformar" este orden.
+def _clases_orden_numerico():
+    return [f"s{i}" for i in range(1, NUM_CLASSES + 1)]
 
-CLASES_MOBILEFACENET  = _obtener_clases_alfabeticas()
-CLASES_SHUFFLEFACENET = _obtener_clases_alfabeticas()
-CLASES_GHOSTFACENET   = _obtener_clases_alfabeticas()
+
+def _clases_orden_alfabetico():
+    return sorted(_clases_orden_numerico())
+
+
+CLASES_POR_FAMILIA = {
+    "MobileFaceNet": _clases_orden_numerico(),
+    "ShuffleFaceNet": _clases_orden_alfabetico(),
+    "GhostFaceNetV2": _clases_orden_alfabetico(),
+}
 
 
 def indice_a_sujeto(indice, familia):
-    if familia == "MobileFaceNet":
-        return CLASES_MOBILEFACENET[indice]
-    elif familia == "ShuffleFaceNet":
-        return CLASES_SHUFFLEFACENET[indice]
-    elif familia == "GhostFaceNetV2":
-        return CLASES_GHOSTFACENET[indice]
-    else:
-        raise ValueError(f"Familia no soportada: {familia}")
+    try:
+        return CLASES_POR_FAMILIA[familia][indice]
+    except KeyError as e:
+        raise ValueError(f"Familia no soportada: {familia}") from e
+    except IndexError as e:
+        raise IndexError(f"Índice {indice} fuera de rango para {familia}") from e
 
 
 # ------------------------------------------------------------------
@@ -287,19 +298,24 @@ ACCURACY_REFERENCIA = {
     "LE x4 (ArcFace)":     "92.50%",
 
     # ================= ShuffleFaceNet =================
-    "ORL original (Shuffle)":       "100.00%",
+    # NOTA (2026-11-03): los 5 valores marcados con "logs" provienen de los
+    # logs de entrenamiento del autor, que concuerdan con la medición en
+    # vivo del checkpoint (validate_accuracy.py, 40/40 sujetos de Testing).
+    # Los valores previos de la tabla de tesis eran erróneos para estas 5
+    # claves y fueron reemplazados bajo indicación del usuario.
+    "ORL original (Shuffle)":       "95.00%",   # logs (antes 100.00%)
 
-    "CLAHE x2 (Shuffle CE)":        "97.50%",
+    "CLAHE x2 (Shuffle CE)":        "92.50%",   # logs (antes 97.50%)
     "CLAHE x2 (Shuffle ArcFace)":   "92.50%",
 
-    "CLAHE x4 (Shuffle CE)":        "62.50%",
-    "CLAHE x4 (Shuffle ArcFace)":   "85.00%",
+    "CLAHE x4 (Shuffle CE)":        "85.00%",   # logs (antes 62.50%)
+    "CLAHE x4 (Shuffle ArcFace)":   "90.00%",   # logs (antes 85.00%)
 
     "SR x2 (Shuffle CE)":           "92.50%",
     "SR x2 (Shuffle ArcFace)":      "95.00%",
 
     "SR x4 (Shuffle CE)":           "82.50%",
-    "SR x4 (Shuffle ArcFace)":      "95.00%",
+    "SR x4 (Shuffle ArcFace)":      "90.00%",   # logs (antes 95.00%)
 
     "LE x2 (Shuffle CE)":           "92.50%",
     "LE x2 (Shuffle ArcFace)":      "97.50%",
@@ -361,17 +377,79 @@ _transform_ghostfacenet = transforms.Compose([
 # ------------------------------------------------------------------
 # Cargar modelo
 # ------------------------------------------------------------------
+# Auditoría de carga: los checkpoints deben encajar EXACTAMENTE.
+# Un load_state_dict(strict=False) silencioso enmascaró durante meses dos
+# bugs reales (embedding renombrado y cabeza ArcFace perdida en Ghost
+# ArcFace). Queda PROHIBIDO cargar pesos sin esta auditoría.
+#
+# Excepciones permitidas: NINGUNA hoy en día. Si algún checkpoint del
+# futuro necesita una, añádela aquí con comentario que explique QUÉ
+# checkpoint y POR QUÉ se acepta cada clave:
+EXCEPCIONES_AUDITORIA = {
+    # "ORL original": {"missing": [], "unexpected": []},
+}
+
+
+def _cargar_estado_auditado(modelo, sd, descripcion, clave_ckpt=None):
+    """Carga estricta con auditoría explícita de missing/unexpected."""
+    sd = dict(sd)
+    claves_modelo = set(modelo.state_dict())
+    exc = EXCEPCIONES_AUDITORIA.get(clave_ckpt, {})
+    permitir_missing = set(exc.get("missing", []))
+    permitir_unexpected = set(exc.get("unexpected", []))
+
+    missing = sorted((claves_modelo - set(sd)) - permitir_missing)
+    unexpected = sorted((set(sd) - claves_modelo) - permitir_unexpected)
+    if missing or unexpected:
+        raise RuntimeError(
+            f"Auditoría de carga FALLIDA para {descripcion}:\n"
+            f"  missing keys   ({len(missing)}): {missing[:10]}{' …' if len(missing) > 10 else ''}\n"
+            f"  unexpected keys({len(unexpected)}): {unexpected[:10]}{' …' if len(unexpected) > 10 else ''}\n"
+            f"Si esta combinación es legítima, regístrala en EXCEPCIONES_AUDITORIA."
+        )
+    # Retirar las excepciones permitidas para que strict=True pase:
+    for k in list(sd):
+        if k in permitir_unexpected:
+            del sd[k]
+    # Las "missing" permitidas no pueden pasarse en strict=True; solo se
+    # documentan (queda a la vista cuántas son):
+    if permitir_missing & set(claves_modelo):
+        modelo.load_state_dict(sd, strict=False)
+    else:
+        modelo.load_state_dict(sd, strict=True)
+    return modelo
+
+
+def _remapear_ghost_arcface(sd):
+    """Los .pth de Ghost ArcFace/noDFC guardan el embedding con nombres de
+    formato CE (embedding.*, classifier.*) y los centros ArcFace bajo
+    top-level 'head'. Remapear embedding→embedding_proj y descartar
+    classifier (incluye un bias sobrante que ArcFace no usa)."""
+    out = {}
+    for k, v in sd.items():
+        if k.startswith("classifier."):
+            continue
+        if k.startswith("embedding."):
+            out["embedding_proj." + k[len("embedding."):]] = v
+        else:
+            out[k] = v
+    return out
+
+
 def cargar_modelo(checkpoint_path, familia, tipo):
     """
     familia : "MobileFaceNet" | "ShuffleFaceNet" | "GhostFaceNetV2"
     tipo    : "CE" | "ArcFace" | "noDFC"
+    Carga AUDITADA: lanza error ante cualquier missing/unexpected.
     """
     checkpoint_path = Path(checkpoint_path)
     if not checkpoint_path.exists():
         raise FileNotFoundError(f"No se encontró el checkpoint:\n{checkpoint_path}")
 
     state_dict = torch.load(checkpoint_path, map_location=DEVICE)
-    sd_model = state_dict.get("model", state_dict) if isinstance(state_dict, dict) else state_dict
+    es_dict_top = isinstance(state_dict, dict)
+    sd_model = state_dict.get("model", state_dict) if es_dict_top else state_dict
+    descripcion = f"{familia}/{tipo} ← {checkpoint_path.name}"
 
     # ---------------- CE ----------------
     if tipo == "CE":
@@ -384,7 +462,7 @@ def cargar_modelo(checkpoint_path, familia, tipo):
         else:
             raise ValueError(f"Familia no soportada: {familia}")
 
-        modelo.load_state_dict(sd_model, strict=False)
+        _cargar_estado_auditado(modelo, sd_model, descripcion)
         modelo.eval()
         return modelo, None
 
@@ -394,24 +472,54 @@ def cargar_modelo(checkpoint_path, familia, tipo):
     elif familia == "ShuffleFaceNet":
         modelo = ShuffleFaceNet2_Arface(embedding_dim=128).to(DEVICE)
     elif familia == "GhostFaceNetV2":
-        # noDFC usa la MISMA clase pero SIN atenciones DFC
-        if tipo == "noDFC":
-            modelo = GhostFaceNetV2_ArcFace(embedding_dim=128, use_dfc=False).to(DEVICE)
-        else:
-            modelo = GhostFaceNetV2_ArcFace(embedding_dim=128, use_dfc=True).to(DEVICE)
+        # Los .pth de Ghost ArcFace/noDFC vienen con nombres de formato CE:
+        # remapear antes de auditar.
+        # arq Ghost ArcFace/noDFC: los pesos del backbone llegan con el
+        # nombre 'embedding' (se remapea más abajo, tras extraer los centros)
+        modelo = GhostFaceNetV2_ArcFace(
+            embedding_dim=128, use_dfc=(tipo != "noDFC")
+        ).to(DEVICE)
     else:
         raise ValueError(f"Familia no soportada: {familia}")
 
     arcface = ArcFaceHead(embedding_dim=128, num_classes=NUM_CLASSES, s=30.0).to(DEVICE)
 
-    sd_arcface = (
-        state_dict.get("arcface") or state_dict.get("criterion")
-        if isinstance(state_dict, dict) else None
-    )
+    # Centros ArcFace: prioridad por estructura del checkpoint.
+    #   1) "arcface"  — formato canónico (Mobile/Shuffle ArcFace).
+    #   2) "head"     — formato de los .pth de Ghost ArcFace.
+    #   3) "criterion" — formato antiguo documentado en el código previo.
+    #   4) classifier.weight del modelo (SIN bias) — estructura del Exp. 4
+    #      (noDFC, .pth plano): su classifier.weight (40×128) son los centros
+    #      ArcFace; el bias es residuo y se descarta. Verificado: dá el
+    #      accuracy de tesis (92.5% CLAHE x2); como Linear con bias da 90%.
+    #      Si aparece en otro formato, reportarlo antes de aceptarlo.
+    sd_arcface, origen_arcface = None, None
+    if es_dict_top:
+        for fuente in ("arcface", "head", "criterion"):
+            candidato = state_dict.get(fuente)
+            if isinstance(candidato, dict) and any("weight" in k for k in candidato):
+                sd_arcface, origen_arcface = candidato, fuente
+                break
+        if sd_arcface is None and "classifier.weight" in sd_model:
+            sd_arcface = {"weight": sd_model["classifier.weight"]}
+            origen_arcface = "classifier.weight (formato noDFC)"
+    if sd_arcface is None:
+        raise RuntimeError(
+            f"No hay centros ArcFace en {checkpoint_path.name} "
+            "ni bajo 'arcface' ni 'head' ni 'criterion' ni classifier.weight."
+        )
+    if "(formato noDFC)" in origen_arcface or "(fallback)" in origen_arcface:
+        print(f"AVISO: centros ArcFace tomados de {origen_arcface} en {checkpoint_path.name}")
 
-    modelo.load_state_dict(sd_model, strict=False)
-    if sd_arcface is not None:
-        arcface.load_state_dict(sd_arcface, strict=False)
+    # Remapeo del backbone SOLO para la carga del modelo (después de haber
+    # extraído los centros): los .pth de Ghost ArcFace guardan el embedding
+    # con nombres de formato CE (embedding.*) y el modelo esperará
+    # embedding_proj.*.
+    if familia == "GhostFaceNetV2":
+        sd_model = _remapear_ghost_arcface(sd_model)
+
+    _cargar_estado_auditado(modelo, sd_model, descripcion)
+    _cargar_estado_auditado(arcface, sd_arcface, f"{descripcion} [arcface/{origen_arcface}]")
 
     modelo.eval()
     arcface.eval()
